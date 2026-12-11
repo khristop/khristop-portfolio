@@ -3,279 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - Boost Redesign">
+    <meta property="og:description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
     <title>Kevin Garcia - Boost Redesign</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="page_title">
-                <span class="small-text">UI/UX Designer</span>
-                <h3>Application redesign: Boost</h3>
-            </div>
-            <div class="header__content">
-                <a href="/projects.html">
-                    <span class="icon icon__close icon__large"></span>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
                 </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <section id="project" class="content">
-            <div class="row align-center justify-center">
-                <div class="col-5">
-                    <h5 class="sub-title">Description</h5>
-                    <p>
-                        Boost is a service to save time by pre-ordering meals, snacks, and drinks from your campus, on your browser or with our mobile app.
-                    </p>
-                    <a href="https://boostapp.io/" target="_blank" class="d-block mt-1">Website</a>
-                </div>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-                <div class="col-7 d-flex justify-center">
-                    <img src="/img/projects/boost/logo.png" alt="Boost" height="200">
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Background</h5>
-                    <p>
-                        The Boost redesign project aims to improve and fix several UI/UX problems found in their mobile application. The elements updated were the home screen, the store screen, and UI kit. The main goal of this project was to improve the user experience and the user interface of the application.
-                    </p>
-                </div>
-            </div>
-            <div class="row mt-1">
-                <div class="col-12">
-                    <h5 class="sub-title">Typography</h5>
-                    <p>
-                        The combination of Komet with Source Sans Pro generates highly readable content. Moreover, the boldness and slight curves of Komet work perfectly with the firm and refined glyphs of Source Sans Pro create, generating interest in the design.
-                    </p>
-                </div>
-                <div class="images-flex typography-example f-align-base mt-1">
-                    <img src="/img/projects/boost/primary-font.svg" alt="">
-                    <img src="/img/projects/boost/secondary-font.svg" alt="" >
-                </div>
-            </div>
-            <div class="row">
-                <div class="images-flex typography-example f-align-base">
-                    <img src="/img/projects/boost/typography.svg" alt="">
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Iconography</h5>
-                    <p>
-                        To improve the contrast in the menu, I decided to use line icons for menu items as default and glyph-type icons for the active menu. <br>
-I changed the iconography for the material design because of the cleanness and simplicity of their design.
-                    </p>
-                </div>
-                <div class="images-flex typography-example f-align-base mt-1">
-                    <img src="/img/projects/boost/icons.svg" alt="" height="120px">
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Colour Pallete</h5>
-                    <p>I kept the primary colours of the brand; however, I included the orange as an accent to enhance the contrast and focal point of the call to action.</p>
-                </div>
-                <div class="col-12 mt-1">
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #189E97;"></span>
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+                                    <div class="row align-center justify-center">
+                            <div class="col-5">
+                                <h5 class="sub-title">Description</h5>
+                                <p>
+                                    Boost is a service to save time by pre-ordering meals, snacks, and drinks from your campus, on your browser or with our mobile app.
+                                </p>
+                                <a href="https://boostapp.io/" target="_blank" class="d-block mt-1">Website</a>
                             </div>
-                            <p>Primary</p>
-                        </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #FF5C00;"></span>
+            
+                            <div class="col-7 d-flex justify-center">
+                                <img src="/img/projects/boost/logo.png" alt="Boost" height="200">
                             </div>
-                            <p>Accent</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #228580;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Background</h5>
+                                <p>
+                                    The Boost redesign project aims to improve and fix several UI/UX problems found in their mobile application. The elements updated were the home screen, the store screen, and UI kit. The main goal of this project was to improve the user experience and the user interface of the application.
+                                </p>
                             </div>
-                            <p>Secondary</p>
                         </div>
-                    </div>
-                </div>
-                <div class="col-12 mt-1">
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #2B2F39;"></span>
+                        <div class="row mt-1">
+                            <div class="col-12">
+                                <h5 class="sub-title">Typography</h5>
+                                <p>
+                                    The combination of Komet with Source Sans Pro generates highly readable content. Moreover, the boldness and slight curves of Komet work perfectly with the firm and refined glyphs of Source Sans Pro create, generating interest in the design.
+                                </p>
                             </div>
-                            <p>Black</p>
-                        </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #6D6D6D;"></span>
+                            <div class="images-flex typography-example f-align-base mt-1">
+                                <img src="/img/projects/boost/primary-font.svg" alt="">
+                                <img src="/img/projects/boost/secondary-font.svg" alt="" >
                             </div>
-                            <p>Dark Gray</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #C1C1C1;"></span>
+                        <div class="row">
+                            <div class="images-flex typography-example f-align-base">
+                                <img src="/img/projects/boost/typography.svg" alt="">
                             </div>
-                            <p>Gray</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #DADADA;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Iconography</h5>
+                                <p>
+                                    To improve the contrast in the menu, I decided to use line icons for menu items as default and glyph-type icons for the active menu. <br>
+            I changed the iconography for the material design because of the cleanness and simplicity of their design.
+                                </p>
                             </div>
-                            <p>Light Gray</p>
+                            <div class="images-flex typography-example f-align-base mt-1">
+                                <img src="/img/projects/boost/icons.svg" alt="" height="120px">
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Components</h5>
-                    <p>I tried to maintain a clean and simple design through all the components. Using rounded corners to get a friendly approach and light lines to keep the focus on the information.</p>
-                </div>
-                <div class="col-12 mt-1">
-                    <div class="images-flex">
-                        <figure class="labeled-image">
-                            <figcaption>Main Header</figcaption>
-                            <img src="/img/projects/boost/component-1.svg" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Expandable List</figcaption>
-                            <img src="/img/projects/boost/component-5.svg" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Search Input</figcaption>
-                            <img src="/img/projects/boost/component-3.svg" alt="component">
-                        </figure>
-                    </div>
-                </div>
-
-                <div class="col-12 mt-1">
-                    <div class="images-flex">
-                        <figure class="labeled-image">
-                            <figcaption>Store Card</figcaption>
-                            <img src="/img/projects/boost/component-2.svg" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Item List</figcaption>
-                            <img src="/img/projects/boost/component-4.svg" alt="component">
-                        </figure>
-    
-                        <figure class="labeled-image">
-                            <figcaption>Horizontal scrolling list</figcaption>
-                            <img src="/img/projects/boost/component-6.svg" alt="component">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Home screen redesign </h5>
-                    <p>
-                        Improvements
-                    </p>
-                    <ul class="list">
-                        <li>
-                            Add header at the beginning of the page, this new section includes the location and a search bar. The lack of searching affects directly the experience of the users.
-                        </li>
-                        <li>
-                            Enhance the welcome message by adding a gradient.
-                        </li>
-                        <li>
-                            Enhance readability by adding icons to labels. 
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/boost/hs-before-1.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/boost/hs-after-1.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Store screen redesign </h5>
-                    <p>
-                        Improvements
-                    </p>
-                    <ul class="list">
-                        <li>
-                            Improve the use of negative space by adding dividers and updating the list style
-                        </li>
-                        <li>
-                            Add a top header that contains the back button and the basket button.
-                        </li>
-                        <li>
-                            Add contrast to the current status of the store by moving the label and using the accent colour.
-                        </li>
-                        <li>
-                            Include Search bar features and popular list to enhance the user experience.
-                        </li>
-                        <li>
-                            Include images for the list items.
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/boost/sc-before-1.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/boost/sc-after-1.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/boost/sc-before-2.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/boost/sc-after-2.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="after">
-                            <figcaption>Adding popular list section</figcaption>
-                            <img src="/img/projects/boost/sc-additional-1.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-        </section>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Colour Pallete</h5>
+                                <p>I kept the primary colours of the brand; however, I included the orange as an accent to enhance the contrast and focal point of the call to action.</p>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #189E97;"></span>
+                                        </div>
+                                        <p>Primary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #FF5C00;"></span>
+                                        </div>
+                                        <p>Accent</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #228580;"></span>
+                                        </div>
+                                        <p>Secondary</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #2B2F39;"></span>
+                                        </div>
+                                        <p>Black</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #6D6D6D;"></span>
+                                        </div>
+                                        <p>Dark Gray</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #C1C1C1;"></span>
+                                        </div>
+                                        <p>Gray</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #DADADA;"></span>
+                                        </div>
+                                        <p>Light Gray</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Components</h5>
+                                <p>I tried to maintain a clean and simple design through all the components. Using rounded corners to get a friendly approach and light lines to keep the focus on the information.</p>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="images-flex">
+                                    <figure class="labeled-image">
+                                        <figcaption>Main Header</figcaption>
+                                        <img src="/img/projects/boost/component-1.svg" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Expandable List</figcaption>
+                                        <img src="/img/projects/boost/component-5.svg" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Search Input</figcaption>
+                                        <img src="/img/projects/boost/component-3.svg" alt="component">
+                                    </figure>
+                                </div>
+                            </div>
+            
+                            <div class="col-12 mt-1">
+                                <div class="images-flex">
+                                    <figure class="labeled-image">
+                                        <figcaption>Store Card</figcaption>
+                                        <img src="/img/projects/boost/component-2.svg" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Item List</figcaption>
+                                        <img src="/img/projects/boost/component-4.svg" alt="component">
+                                    </figure>
+                
+                                    <figure class="labeled-image">
+                                        <figcaption>Horizontal scrolling list</figcaption>
+                                        <img src="/img/projects/boost/component-6.svg" alt="component">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Home screen redesign </h5>
+                                <p>
+                                    Improvements
+                                </p>
+                                <ul class="list">
+                                    <li>
+                                        Add header at the beginning of the page, this new section includes the location and a search bar. The lack of searching affects directly the experience of the users.
+                                    </li>
+                                    <li>
+                                        Enhance the welcome message by adding a gradient.
+                                    </li>
+                                    <li>
+                                        Enhance readability by adding icons to labels. 
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/boost/hs-before-1.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/boost/hs-after-1.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Store screen redesign </h5>
+                                <p>
+                                    Improvements
+                                </p>
+                                <ul class="list">
+                                    <li>
+                                        Improve the use of negative space by adding dividers and updating the list style
+                                    </li>
+                                    <li>
+                                        Add a top header that contains the back button and the basket button.
+                                    </li>
+                                    <li>
+                                        Add contrast to the current status of the store by moving the label and using the accent colour.
+                                    </li>
+                                    <li>
+                                        Include Search bar features and popular list to enhance the user experience.
+                                    </li>
+                                    <li>
+                                        Include images for the list items.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/boost/sc-before-1.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/boost/sc-after-1.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/boost/sc-before-2.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/boost/sc-after-2.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="after">
+                                        <figcaption>Adding popular list section</figcaption>
+                                        <img src="/img/projects/boost/sc-additional-1.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+        </div>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/js/main.js"></script>
 </body>
 </html>

@@ -3,109 +3,512 @@ html {
 }
 
 body {
-    font-size: 16px;
     color: $dark-blue-colour;
-    font-family: $primary-font-family
+    font-family: $primary-font-family;
 }
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a { color: inherit; }
+
+// ─── Container ───────────────────────────────────────────────
 .container {
-    max-width: 1312px;
+    max-width: $container-max;
     margin: 0 auto;
     position: relative;
-    padding: 0 32px ;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
 }
 
-
+// ─── Typography ──────────────────────────────────────────────
 h1, .heading-1 {
     font-family: $secondary-font-family;
-    font-size: 6rem; // 96px
+    font-size: 6rem;
     font-weight: bold;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
 h2, .heading-2 {
     font-family: $primary-font-family;
-    font-size: 4.5rem; // 72px
-    font-weight: regular;
+    font-size: 4.5rem;
+    line-height: 1.15;
 }
 
 h3, .heading-3 {
     font-family: $primary-font-family;
-    font-size: 3rem; // 48px
-    font-weight: regular;
+    font-size: 3rem;
+    line-height: 1.2;
 }
 
 h4, .heading-4 {
     font-family: $primary-font-family;
-    font-size: 1.25rem; // 20px
-    font-weight: regular;
-}
-
-
-.text-white {
-    color: #FCFCFC;
-}
-
-.text-muted {
-    color: #696969;
-}
-
-.text-center {
-    text-align: center;
+    font-size: 1.25rem;
 }
 
 p, .body-1 {
-    font-size: 1.25rem; // 16px
+    font-size: 1.25rem;
     color: $tundora-colour;
+    line-height: 1.75;
+}
+
+.label {
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $gray-600;
+}
+
+.caption {
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $sage-dark;
+}
+
+.text-white  { color: $off-white; }
+.text-muted  { color: $secondary-black; }
+.text-center { text-align: center; }
+
+// ─── Responsive Typography ───────────────────────────────────
+@include responsive(desktop) {
+    h1, .heading-1 { font-size: 5rem; }
+    h2, .heading-2 { font-size: 4rem; }
+    h3, .heading-3 { font-size: 3rem; }
+    h4, .heading-4 { font-size: 1.25rem; }
+}
+
+@include responsive(tablet) {
+    h1, .heading-1 { font-size: 4.5rem; }
+    h2, .heading-2 { font-size: 3.5rem; }
+    h3, .heading-3 { font-size: 2rem; }
+    h4, .heading-4 { font-size: 1.2rem; }
+}
+
+@include responsive(phone) {
+    h1, .heading-1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+    h2, .heading-2 { font-size: clamp(2rem, 6vw, 3rem); }
+    h3, .heading-3 { font-size: 1.75rem; }
+    h4, .heading-4 { font-size: 1rem; }
+}
+
+@include responsive(sphone) {
+    h1, .heading-1 { font-size: clamp(2rem, 9vw, 3rem); }
+    h2, .heading-2 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+}
+
+// ─── Site Nav ──────────────────
+.site-nav {
+    position: fixed;
+    top: 0;
+    padding-top: 1rem;
+    left: 0;
+    width: 100%;
+    height: $nav-height;
+    z-index: 100;
+    transition: background-color $ease-slow, box-shadow $ease-slow;
+
+    &.scrolled {
+        background-color: rgba($off-white, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 1px 0 $gray-200;
+    }
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    &__logo {
+        height: 44px;
+        width: auto;
+        display: block;
+        flex-shrink: 0;
+    }
+
+    &__links {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        @include responsive(tablet) {
+            display: none;
+        }
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        font-family: $primary-font-family;
+        font-size: 0.875rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $dark-blue-colour;
+        padding: 0.7rem 1rem 0.5rem 1rem;
+        border-radius: $radius-sm;
+        border: none;
+        outline: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+        transform: translateZ(0);
+        transition: background-color $ease, color $ease;
+
+        &:focus-visible {
+            outline: 2px solid $terracota-colour;
+            outline-offset: 2px;
+        }
+
+        &:hover {
+            background-color: $gray-100;
+        }
+
+        &.active {
+            background-color: $dark-blue-colour;
+            color: $off-white;
+        }
+
+        &--cta {
+            background-color: $terracota-colour;
+            color: $off-white;
+            margin-left: 0.5rem;
+
+            &:hover {
+                background-color: $coral-dark;
+                color: $off-white;
+            }
+        }
+    }
+}
+
+// ─── Burger ────────────────────────────────────────────
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 28px;
+    height: 22px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 101;
+    flex-shrink: 0;
+
+    @include responsive(tablet) {
+        display: flex;
+    }
+
+    &__line {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: $dark-blue-colour;
+        border-radius: 2px;
+        transition: transform $ease, opacity $ease;
+        transform-origin: left center;
+    }
+
+    &.open {
+        .burger__line:nth-child(1) { transform: rotate(45deg) translate(1px, -2px); }
+        .burger__line:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+        .burger__line:nth-child(3) { transform: rotate(-45deg) translate(1px, 2px); }
+    }
+}
+
+// ─── Mobile Nav Overlay ────────────────────────────────
+.mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: $off-white;
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    animation: fadeIn 0.25s ease;
+
+    &.open { display: flex; }
+
+    &__link {
+        font-family: $secondary-font-family;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: $dark-blue-colour;
+        transition: color $ease;
+
+        &:hover { color: $terracota-colour; }
+        &--accent { color: $terracota-colour; }
+    }
+}
+
+// ─── Site Footer ───────────────────────────────────────
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: $footer-height;
+    border-top: 1px solid $gray-200;
+    background-color: $off-white;
+    padding-top: 1rem;
+    z-index: 100;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    &__social {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    &__copy {
+        font-family: $primary-font-family;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        color: $gray-600;
+        text-transform: uppercase;
+    }
+
+    @include responsive(phone) {
+        height: auto;
+
+        &__inner {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1rem 0;
+        }
+
+        &__copy {
+            order: 3;
+            width: 100%;
+            text-align: center;
+        }
+    }
+}
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: $dark-blue-colour;
+    transition: color $ease, transform $ease;
+
+    &:hover {
+        color: $terracota-colour;
+        transform: translateY(-2px);
+    }
+}
+
+// ─── Buttons ───────────────────────────────────────────
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: $radius-md;
+    font-family: $primary-font-family;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color $ease, color $ease, border-color $ease,
+                transform $ease, box-shadow $ease;
+
+    &:hover  { transform: translateY(-1px); }
+    &:active { transform: translateY(0); }
+
+    &-primary {
+        background-color: $terracota-colour;
+        color: $off-white;
+        box-shadow: 0 4px 14px rgba(224, 122, 95, 0.28);
+
+        &:hover {
+            background-color: $coral-dark;
+            color: $off-white;
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.38);
+        }
+    }
+
+    &-outline {
+        background-color: transparent;
+        color: $dark-blue-colour;
+        border-color: $dark-blue-colour;
+
+        &:hover {
+            background-color: $dark-blue-colour;
+            color: $off-white;
+        }
+    }
+}
+
+// ─── Form ──────────────────────────────────────────────
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $gray-600;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border: 2px solid $gray-200;
+    border-radius: $radius-md;
+    font-family: $secondary-font-family;
+    font-size: 1rem;
+    color: $tundora-colour;
+    background-color: $white;
+    outline: none;
+    appearance: none;
+    transition: border-color $ease, box-shadow $ease;
+
+    &:focus {
+        border-color: $dark-blue-colour;
+        box-shadow: 0 0 0 3px rgba($dark-blue-colour, 0.1);
+    }
+
+    &::placeholder { color: $gray-400; }
+}
+
+.form-actions {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    @include responsive(phone) {
+        align-items: stretch;
+        .btn { justify-content: center; }
+    }
+}
+
+.form-message {
+    font-family: $primary-font-family;
+    font-size: 0.875rem;
+    color: $sage-dark;
+    letter-spacing: 0.04em;
+}
+
+// ─── Scroll Reveal ───────────────────────────────────────────
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+// ─── Utilities ───────────────────────────────────────────────
+.no-scroll {
+    overflow: hidden;
+
+    @include responsive(phone) {
+        overflow: auto;
+        overflow-x: hidden;
+    }
 }
 
 .logo {
     backdrop-filter: blur(10px);
     background: rgba(255, 255, 255, 0.2);
-    border-bottom-right-radius: 6px;
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: $radius-sm;
+    border-top-left-radius: $radius-sm;
+    border-bottom-left-radius: $radius-sm;
 }
 
+.sub-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: $dark-blue-colour;
+    margin-bottom: 32px;
+}
 
+// Grid (legacy, used by project pages)
+.row { @include grid; }
+.col-1  { @include col(1); }
+.col-2  { @include col(2); }
+.col-3  { @include col(3); }
+.col-4  { @include col(4); }
+.col-5  { @include col(5); }
+.col-6  { @include col(6); }
+.col-7  { @include col(7); }
+.col-8  { @include col(8); }
+.col-9  { @include col(9); }
+.col-10 { @include col(10); }
+.col-11 { @include col(11); }
+.col-12 { @include col(12); }
+
+.margin-1 { margin-bottom: 16px; }
+.margin-2 { margin-bottom: 32px; }
+.align-center { align-items: center; }
+.d-flex { display: flex; }
+.justify-center { justify-content: center; }
+
+// ─── Legacy nav / footer (kept for project detail pages) ─────
 .main-header {
     display: flex;
     justify-content: space-between;
     margin-top: 64px;
     z-index: 10;
 
-    &.sticky {
-        position: sticky;
-        top: 64px;
-    }
-
-    &.fixed {
-        position: fixed;
-        top: 0;
-        width: 100%;
-    }
+    &.sticky { position: sticky; top: 64px; }
+    &.fixed  { position: fixed; top: 0; width: 100%; }
 }
 
 .footer {
-    border-top: 2px solid #3D405B;
+    border-top: 2px solid $dark-blue-colour;
     background-color: inherit;
     position: fixed;
     bottom: 0;
     height: 80px;
     width: 100%;
 
-
-    &__bg-white {
-        background-color: white;
-    }
+    &__bg-white { background-color: white; }
 
     &__content {
         display: flex;
         align-items: center;
         height: 100%;
         gap: 32px;
-        @include responsive(phone) {
-           justify-content: center;
-        }
+
+        @include responsive(phone) { justify-content: center; }
     }
 
     &__link {
@@ -115,9 +518,7 @@ p, .body-1 {
 
         i {
             background-color: $dark-blue-colour;
-            &:hover {
-                background-color: $terracota-colour;
-            }
+            &:hover { background-color: $terracota-colour; }
         }
 
         &:hover {
@@ -136,19 +537,18 @@ p, .body-1 {
     transform: rotate(-45deg);
     min-height: 400px;
     background-color: $dark-blue-colour;
-    ul {
-        width: 100%;
-    }
+
+    ul { width: 100%; }
 
     li {
-       width: inherit;
-       a {
+        width: inherit;
+        a {
             padding: 16px;
             display: block;
             text-decoration: none;
             color: white;
             text-align: center;
-       } 
+        }
     }
 }
 
@@ -181,38 +581,22 @@ p, .body-1 {
         background-color: gray;
         margin: 4px;
         transition: all 0.3s ease-in-out;
-        &:nth-child(1) {
-            transform: rotate(0deg) translate(0, 0);
-        }
-        &:nth-child(2) {
-            transform: rotate(0deg) translate(0, 0);
-        }
-        &:nth-child(3) {
-            transform: rotate(0deg) translate(0, 0);
-        }
     }
 }
 
-
 .dark-blue-bg {
     background-color: $dark-blue-colour;
-    &:hover {
-        background-color: #585d84;
-    }
+    &:hover { background-color: $navy-hover; }
 }
 
 .green-bg {
     background-color: $acapulco-colour;
-    &:hover {
-        background-color: #8cb9a3;
-    }
+    &:hover { background-color: #8cb9a3; }
 }
 
 .orange-bg {
     background-color: $terracota-colour;
-    &:hover {
-        background-color: #e48b74;
-    }
+    &:hover { background-color: #e48b74; }
 }
 
 .content {
@@ -221,107 +605,8 @@ p, .body-1 {
     height: 100%;
 }
 
-.icon {
-    height: 24px;
-    width: 24px;
-    content: ' ';
-
-    &__large {
-        height: 48px;
-        width: 48px;
-    }
-    &__close {
-        background: url('/img/close.svg');
-        background-size: cover;
-        background-position: center;
-    }
-}
-
-.sub-title {
-    font-size: 1.5rem; // 24px
-    font-weight: bold;
-    color: $dark-blue-colour;
-    margin-bottom: 32px;
-}
-
-
-// Grid layout
-.row { @include grid; }
-.col-1 { @include col(1); }
-.col-2 { @include col(2); }
-.col-3 { @include col(3); }
-.col-4 { @include col(4); }
-.col-5 { @include col(5); }
-.col-6 { @include col(6); }
-.col-7 { @include col(7); }
-.col-8 { @include col(8); }
-.col-9 { @include col(9); }
-.col-10 { @include col(10); }
-.col-11 { @include col(11); }
-.col-12 { @include col(12); }
-
-.margin-1 {
-    margin-bottom: 16px;
-}
-.margin-2 {
-    margin-bottom: 32px;
-}
-
-.align-center {
-    align-items: center;
-}
-
-.d-flex {
-    display: flex;
-}
-.justify-center {
-    justify-content: center;
-}
-
-
-.no-scroll {
-    overflow: hidden;
-    @include responsive(phone) {
-        overflow: auto;
-        overflow-x: hidden;
-    }
-}
-
-
-@include responsive(desktop) {
-    h1, .heading-1 {
-        font-size: 5rem; // 96px
-    }
-
-    h2, .heading-2 {
-        font-size: 4rem; // 72px
-    }
-
-    h3, .heading-3 {
-        font-size: 3rem; // 48px
-    }
-
-    h4, .heading-4 {
-        font-size: 1.25rem; // 20px
-    }
-}
+// Legacy responsive (tablet – for project pages)
 @include responsive(tablet) {
-    h1, .heading-1 {
-        font-size: 4.5rem; // 80px
-    }
-
-    h2, .heading-2 {
-        font-size: 3.5rem; // 56px
-    }
-
-    h3, .heading-3 {
-        font-size: 2rem; // 40px
-    }
-
-    h4, .heading-4 {
-        font-size: 1.2rem; // 18px
-    }
-
     .diagonal-nav {
         top: 32px;
         bottom: unset;
@@ -330,60 +615,43 @@ p, .body-1 {
         background: transparent;
         min-height: auto;
 
-        .burger-menu {
-            display: block;
-        }
-
-        ul {
-            display: none;
-        }
+        .burger-menu { display: block; }
+        ul { display: none; }
     }
 
     .main-header {
-        .header__content {
-            display: none;
-        }
-
-        img {
-            height: 80px;
-        }
+        .header__content { display: none; }
+        img { height: 80px; }
     }
 
     .footer {
         height: 64px;
-
-        &__link {
-            font-size: 20px;
-        }
+        &__link { font-size: 20px; }
     }
 
     nav.open {
         width: 100vw;
         height: 100vh;
-        animation: expand 0.4s ease-in-out forwards;
+        animation: legacyExpand 0.4s ease-in-out forwards;
         top: 0px;
+
         .burger-menu {
             transform: rotate(90deg);
+
             &__line {
-                &:nth-child(1) {
-                    transform: rotate(45deg) translate(7px, 10px);
-                }
-                &:nth-child(2) {
-                    opacity: 0;
-                }
-                &:nth-child(3) {
-                    transform: rotate(-45deg) translate(1px, -5px);
-                }
+                &:nth-child(1) { transform: rotate(45deg) translate(7px, 10px); }
+                &:nth-child(2) { opacity: 0; }
+                &:nth-child(3) { transform: rotate(-45deg) translate(1px, -5px); }
             }
         }
-    
+
         .links {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             position: absolute;
-            top: 0px;
+            top: 0;
             left: 0;
             width: 100%;
             height: 100%;
@@ -401,79 +669,28 @@ p, .body-1 {
     }
 }
 
-@include responsive(phone) {
-    h1, .heading-1 {
-        font-size: 4rem; // 64px
-    }
-
-    h2, .heading-2 {
-        font-size: 3rem; // 48px
-    }
-
-    h3, .heading-3 {
-        font-size: 2rem; // 32px
-    }
-
-    h4, .heading-4 {
-        font-size: 1rem; // 16px
-    }
+// ─── Keyframes ───────────────────────────────────────────────
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
-@include responsive(sphone) {
-    h1, .heading-1 {
-        font-size: 2.5rem; // 64px
-    }
-
-    h2, .heading-2 {
-        font-size: 2rem; // 48px
-    }
-
-    h3, .heading-3 {
-        font-size: 1.5rem; // 32px
-    }
-
-    h4, .heading-4 {
-        font-size: 1rem; // 16px
-    }
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes expand {
-    0% {
-        width: 40px;
-        height: 40px;
-        top: 80px;
-        right: 32px;
-    }
-    100% {
-        width: 100vw;
-        height: 100vh;
-        top: 0px;
-        right: 0px;
-    }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}
+
+@keyframes legacyExpand {
+    0%   { width: 40px;   height: 40px;   top: 80px; right: 32px; }
+    100% { width: 100vw;  height: 100vh;  top: 0px;  right: 0px;  }
 }
 
 @keyframes showLinks {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    25% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    50% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    75% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0px);
-    }
+    0%, 75% { opacity: 0; transform: translateY(20px); }
+    100%    { opacity: 1; transform: translateY(0px); }
 }

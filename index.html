@@ -3,150 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
-    <title>Designer/Developer Kevin Garcia</title>
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Engineer crafting fast, accessible, and beautiful digital products.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia — Designer & Engineer">
+    <meta property="og:description" content="UI/UX Designer and Software Engineer with 5+ years of experience.">
+    <title>Kevin Garcia — Designer & Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/home.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">  
 </head>
-<body class="home">
-    <!-- when small show a burger menu -->
-    <nav class="diagonal-nav">
-        <div class="burger-menu">
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
-        </div>
-        <ul class="links">
-            <li><a class="dark-blue-bg" href="/">Home</a></li>
-            <li><a class="green-bg" href="/about.html">About me</a></li>
-            <li><a class="orange-bg" href="/projects.html">Work</a></li>
-            <li><a class="dark-blue-bg" href="/index.html#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <div class="main-header-wrapper">
-        <header class="main-header fixed container" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="header__content">
+<body class="page-home" >
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link active" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="#contact">Contact</a>
     </div>
 
-    <main class="container" id="fullpage">
-        <section id="home" class="content section active">
-            <h1>Kevin Garcia</h1>
-            <figure>
-                <img src="/img/me.jpg" alt="Kevin Garcia" height="200">
-            </figure>
-            <h2>UI/UX DESIGNER AND 
-                FRONT END DEVELOPER</h2>
-        </section>
+    <!-- Scroll-snap container -->
+    <div class="page-snap" id="page-snap">
 
-        <section id="links" class="content section">
-            <h1 class="text-center">What I Do</h1>
-            <div class="subtitle-wrapper">
-                <h4 class="text-muted text-center">Since the beginning of my professional journey, <br>
-                    my goal has been to create the best experiences for users</h4>
-            </div>
-
-            <div class="links">
-                <div class="project-link">
-                    <img class="project-link__image" src="/img/uiux.png" alt="UI/UX">
-                    <p class="project-link__title">UI/UX Design</p>
+        <!-- HERO -->
+        <section class="snap-section snap-hero" aria-label="Introduction">
+            <div class="container">
+                <div class="hero__content">
+                    <span class="hero__eyebrow">Available for work</span>
+                    <h1 class="hero__name">Kevin Garcia</h1>
+                    <p class="hero__role">UI/UX Designer &amp; Software Engineer</p>
+                    <p class="hero__tagline">I design and build digital products that are fast, accessible, and beautiful — from pixel-perfect UIs to performant front-end code.</p>
+                    <div class="hero__actions">
+                        <a href="/projects.html" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                    </div>
                 </div>
-                <div class="project-link">
-                    <img class="project-link__image" src="/img/code.png" alt="UI/UX">
-                    <p class="project-link__title">Development</p>
+                <div class="hero__media">
+                    <img src="/img/me.jpg" alt="Kevin Garcia" class="hero__photo" width="270" height="330">
+                    <span class="hero__badge" id="exp-badge"></span>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="content section">
-            <div class="contact">
-                <h1 class="contact__title">Let's get in touch</h1>
-                <form class="contact__form" action="">
-                    <div class="form-control">
-                        <label for="name" class="input-label">Name</label>
-                        <input type="name" id="name" name="name" class="input-field" placeholder="Type your name">
+        <!-- WHAT I DO -->
+        <section class="snap-section snap-services" aria-labelledby="services-heading">
+            <div class="container">
+                <div class="services__header reveal">
+                    <h2 id="services-heading">What I Do</h2>
+                    <p class="services__subtitle">My goal has always been to create experiences that are functional, intuitive, and genuinely delightful.</p>
+                </div>
+
+                <div class="services__cards reveal reveal-delay-1">
+                    <a class="service-card" href="/projects.html">
+                        <img class="service-card__image" src="/img/uiux.png" alt="UI/UX Design">
+                        <span class="service-card__title">UI/UX Design</span>
+                    </a>
+                    <a class="service-card" href="/projects.html">
+                        <img class="service-card__image" src="/img/code.png" alt="Frontend Development">
+                        <span class="service-card__title">Development</span>
+                    </a>
+                </div>
+
+                <div class="tech-stack reveal reveal-delay-2">
+                    <p class="label tech-stack__label">Technologies I work with</p>
+                    <div class="tech-stack__pills">
+                        <span class="tech-pill">TypeScript</span>
+                        <span class="tech-pill">Angular</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">Playwright</span>
+                        <span class="tech-pill">AI Harnessing</span>
+                        <span class="tech-pill">Claude</span>
+                        <span class="tech-pill">HTML</span>
+                        <span class="tech-pill">CSS / SASS</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">Node.js</span>
+                        <span class="tech-pill">Figma</span>
+                        <span class="tech-pill">Git</span>
+                        <span class="tech-pill">CI/CD</span>
+                        <span class="tech-pill">REST APIs</span>
                     </div>
-                    <div class="form-control">
-                        <label for="email" class="input-label">Email</label>
-                        <input type="email" id="email" name="email" class="input-field" placeholder="Type your email">
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="snap-section snap-contact" id="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="contact-section__info reveal">
+                    <h2 class="contact-section__heading" id="contact-heading">Let's get in touch</h2>
+                    <p class="contact-section__desc">Whether you have a project in mind, a job opportunity, or just want to say hello — my inbox is always open.</p>
+                    <div class="contact-section__links">
+                        <a href="https://www.linkedin.com/in/khristop" class="contact-alt-link" target="_blank" rel="noopener noreferrer">
+                            <i class="icon icon-linkedin" aria-hidden="true"></i>
+                            linkedin.com/in/khristop
+                        </a>
+                        <a href="https://github.com/khristop" class="contact-alt-link" target="_blank" rel="noopener noreferrer">
+                            <i class="icon icon-github" aria-hidden="true"></i>
+                            github.com/khristop
+                        </a>
+                        <a href="mailto:kevinchristogm@gmail.com" class="contact-alt-link">
+                            <i class="icon icon-gmail" aria-hidden="true"></i>
+                            kevinchristogm@gmail.com
+                        </a>
                     </div>
-                    <div class="form-control">
-                        <label for="subject" class="input-label">Message</label>
-                        <textarea id="subject" name="subject" class="input-field" rows="5" placeholder="Type the message"></textarea>
+                </div>
+
+                <form class="contact-form reveal reveal-delay-1" id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Your name" autocomplete="name" required>
                     </div>
-                    <div class="form-actions">
-                        <button type="submit" class="button button-primary">Submit</button>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-input" rows="4" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <div class="form-actions" id="form-actions">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
                     </div>
                 </form>
             </div>
-            <div class="indicator">
-                <img src="/img/arrow.svg" alt="Indicator" class="indicator__arrow">
-                <p>Or, you can reach me directly</p>
-            </div>
         </section>
-    </main>
 
-    <footer class="footer">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    </div><!-- /page-snap -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/vendors/easings.min.js" integrity="sha512-SrKslwu6IjHEo/8mAOtkoUOT3MzHCEOFWktrC8BNtjPuBBYLYjg1y/Marat34uYfOfxDMLEwy8DLArWEVc2i+w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.js" integrity="sha512-LGiXf+jHGTHcIybSsOWO3I/in+OObCkcEsWIZ7IyhzfD6RzD5qDUw2CK+JveuI7zTSEcDG//bIOvOpAJW2BWsg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.css" integrity="sha512-otONSJGv1l0LjJXcgyqi2MeKXtnthkiXAleeQjFJOKYcVD5u+mOuPb7xCnlsb74Ld+N0ONbP7KYRmW2/OWrvaA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <script src="/js/main.js"></script>
     <script>
-        new fullpage('#fullpage', {
-            //options here
-            autoScrolling:true,
-            scrollHorizontally: true,
-            scrollOverflow: true
-        });
+        // Contact form
+        const form = document.getElementById('contact-form');
+        const formActions = document.getElementById('form-actions');
 
-        const projectLinks = document.querySelectorAll('.project-link');
-        projectLinks.forEach(projectLink => {
-            projectLink.addEventListener('click', () => {
-                window.location.href = '/projects.html';
-            })
-        });
-
-        // script for sending an email from the form
-        const form = document.querySelector('.contact__form');
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = document.querySelector('#email').value;
-            const name = document.querySelector('#name').value;
-            const subject = document.querySelector('#subject').value;
-            window.open(`mailto:kevinchristogm@gmail.com?subject=${subject}&body=${email} - ${name} - ${subject}`);
-            const formActions = document.querySelector('.form-actions');
+            const name    = document.getElementById('name').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !message) return;
 
-            // send another message button
-            const button = document.createElement('button');
-            button.classList.add('button', 'button-primary');
-            button.innerText = 'Send another message';
-            button.addEventListener('click', () => {
-                formActions.innerHTML = `
-                    <button type="submit" class="button button-primary">Submit</button>
-                `;
+            window.open(
+                'mailto:kevinchristogm@gmail.com'
+                + '?subject=' + encodeURIComponent('Portfolio Contact from ' + name)
+                + '&body='    + encodeURIComponent(message),
+                '_blank'
+            );
+
+            formActions.innerHTML =
+                '<p class="form-message">Thanks! I\'ll get back to you soon.</p>'
+                + '<button type="button" class="btn btn-outline" id="reset-btn">Send another message</button>';
+
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                formActions.innerHTML = '<button type="submit" class="btn btn-primary">Send Message</button>';
+                form.reset();
             });
-            formActions.innerHTML = '<p class="form-message">Thanks for contacting me!</p> <br>';
-            formActions.appendChild(button);
-            // reset form
             form.reset();
+        });
+
+        // Experience badge
+        const years = Math.floor((Date.now() - new Date(2017, 11)) / (1000 * 60 * 60 * 24 * 365.25));
+        document.getElementById('exp-badge').textContent = years + '+ years experience';
+
+        // Contact CTA smooth scroll into snap container
+        document.querySelector('.site-nav__link--cta').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         });
     </script>
 </body>

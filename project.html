@@ -3,40 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
-    <title>Kevin Garcia - DailyGo</title>
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Developer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Project — Kevin Garcia">
+    <meta property="og:description" content="Kevin Garcia — UI/UX Designer and Software Developer">
+    <title>Project — Kevin Garcia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="header__content">
-                <h4>Work</h4>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <section id="project" class="content">
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-        </section>
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+
+            </section>
+        </div>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/js/main.js"></script>
 </body>
 </html>

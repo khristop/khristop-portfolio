@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+  <!-- Steam lines -->
+  <path d="M36 18 Q33 13 36 8" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 18 Q47 13 50 8" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 18 Q61 13 64 8" fill="none" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lid -->
+  <rect x="24" y="20" width="52" height="7" rx="3.5" fill="#BEBEBE" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Lid knob -->
+  <rect x="44" y="14" width="12" height="7" rx="3.5" fill="#BEBEBE" stroke="#1C1C1C" stroke-width="3"/>
+  <!-- Pot body (rounded) -->
+  <rect x="18" y="26" width="64" height="42" rx="18" fill="#888888" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Pot interior highlight -->
+  <rect x="26" y="30" width="48" height="12" rx="8" fill="#A0A0A0"/>
+  <!-- Left handle -->
+  <rect x="4" y="34" width="16" height="10" rx="5" fill="#e07a5f" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Right handle -->
+  <rect x="80" y="34" width="16" height="10" rx="5" fill="#e07a5f" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Base ring -->
+  <rect x="26" y="64" width="48" height="6" rx="3" fill="#707070" stroke="#1C1C1C" stroke-width="2.5"/>
+</svg>

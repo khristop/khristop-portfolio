@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass": "node-sass sass/pages/ -o styles/ -w sass/"
+    "sass": "sass sass/pages/home.scss:styles/home.css sass/pages/about.scss:styles/about.css sass/pages/work.scss:styles/work.css sass/pages/project.scss:styles/project.css --no-source-map --watch"
   },
   "author": "khristop",
   "license": "ISC",

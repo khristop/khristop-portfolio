@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 72">
+  <!-- Left grip (drawn first, body overlaps top) -->
+  <rect x="8" y="36" width="28" height="30" rx="12" fill="#3d405b" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Right grip -->
+  <rect x="64" y="36" width="28" height="30" rx="12" fill="#3d405b" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Main body (overlaps grip tops for clean merge) -->
+  <rect x="5" y="10" width="90" height="42" rx="18" fill="#3d405b" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- D-pad horizontal -->
+  <rect x="21" y="27" width="18" height="7" rx="2" fill="#D0D0D0"/>
+  <!-- D-pad vertical -->
+  <rect x="27" y="21" width="6" height="19" rx="2" fill="#D0D0D0"/>
+  <!-- Face buttons (ABXY layout) -->
+  <circle cx="67" cy="22" r="5" fill="#e07a5f" stroke="#1C1C1C" stroke-width="1.5"/>
+  <circle cx="78" cy="28" r="5" fill="#81b29a" stroke="#1C1C1C" stroke-width="1.5"/>
+  <circle cx="56" cy="28" r="5" fill="#BEBEBE" stroke="#1C1C1C" stroke-width="1.5"/>
+  <circle cx="67" cy="34" r="5" fill="#f2cc8f" stroke="#1C1C1C" stroke-width="1.5"/>
+  <!-- Center buttons -->
+  <rect x="40" y="25" width="9" height="5" rx="2.5" fill="#888"/>
+  <rect x="51" y="25" width="9" height="5" rx="2.5" fill="#888"/>
+</svg>

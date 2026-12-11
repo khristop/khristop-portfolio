@@ -3,184 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - Personal Branding">
+    <meta property="og:description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
     <title>Kevin Garcia - Personal Branding</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="page_title">
-                <span class="small-text">UI/UX Designer, Product Owner</span>
-                <h3>Personal Branding</h3>
-            </div>
-            <div class="header__content">
-                <a href="/projects.html">
-                    <span class="icon icon__close icon__large"></span>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
                 </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <section id="project" class="content">
-            <div class="row align-center justify-center mt-2">
-                <div class="col-5">
-                    <h5 class="sub-title">Description</h5>
-                    <p>
-                        My personal branding is a project I started in 2023. I wanted to create a brand that represents me and my work in a simple, modern, and clean way. I also wanted to create a brand that is flexible and can be used in different applications.
-                    </p>
-                </div>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-                <div class="col-7 d-flex justify-center">
-                    <img src="/img/projects/branding/logo.svg" alt="DailyGo" height="400px">
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Process</h5>
-                    <p>
-                        I started the process by creating thumbnail for a logo which represents me. I used the words: <b>Mentorship, curiosity, details matter, constant learning, humble, problem solving, ready to help and efficient</b>. After that, I created created more detailed sketches and receive feedback to procced with the next step. I created the logo in Adobe Illustrator and exported it to Figma to use it in my portfolio. The portfolio website was created following the same principles as the logo. 
-                    </p>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Design Tools</h5>
-                    <div class="images-flex">
-                        <img src="/img/projects/branding/Logo AI.png" alt="">
-                        <img src="/img/projects/branding/Logo Figma.png" alt="">
-                        <img src="/img/projects/branding/Logo PS.png" alt="">
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12 margin-2">
-                    <h5 class="sub-title">Initial thumbnails</h5>
-                    <div class="images-grid">
-                        <img src="/img/projects/branding/thumbnails.jpeg" alt="">
-                        <img src="/img/projects/branding/thumbnails-2.png" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">First sketches</h5>
-                    <div class="images-grid">
-                        <img src="/img/projects/branding/sketch-1.png" alt="">
-                        <img src="/img/projects/branding/sketch-2.png" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Sketch after feedback</h5>
-                    <div class="images-grid">
-                        <img src="/img/projects/branding/final.png" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Logo</h5>
-                    <div class="images-flex">
-                        <img src="/img/projects/branding/logo.svg" alt="" class="logo-showcase">
-                        <img src="/img/projects/branding/logo-grid.svg" alt="" class="logo-showcase">
-                    </div>
-                </div>
-            </div>
-
-
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Typography</h5>
-                    <p class="margin-2">I wanted to create a modern and futuristic feeling for the portfolio. So I choose the combination of Aldrich and Asap typography for my website.</p>
-                </div>
-                <div class="col-12">
-                    <div class="images-flex typography-example f-col f-align-top">
-                        <h1>Aldrich</h1>
-                        <h2>Asap</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Colour Pallete</h5>
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #3d405b;"></span>
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+                                    <div class="row align-center justify-center mt-2">
+                            <div class="col-5">
+                                <h5 class="sub-title">Description</h5>
+                                <p>
+                                    My personal branding is a project I started in 2023. I wanted to create a brand that represents me and my work in a simple, modern, and clean way. I also wanted to create a brand that is flexible and can be used in different applications.
+                                </p>
                             </div>
-                            <p>Primary</p>
-                        </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #81b29a;"></span>
+            
+                            <div class="col-7 d-flex justify-center">
+                                <img src="/img/projects/branding/logo.svg" alt="DailyGo" height="400px">
                             </div>
-                            <p>Secondary</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #e07a5f;"></span>
-                                <span style="background-color: #f2cc8f;"></span>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Process</h5>
+                                <p>
+                                    I started the process by creating thumbnail for a logo which represents me. I used the words: <b>Mentorship, curiosity, details matter, constant learning, humble, problem solving, ready to help and efficient</b>. After that, I created created more detailed sketches and receive feedback to procced with the next step. I created the logo in Adobe Illustrator and exported it to Figma to use it in my portfolio. The portfolio website was created following the same principles as the logo. 
+                                </p>
                             </div>
-                            <p>Accent</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #f4f1de;"></span>
-                                <span style="background-color: #b4b4b4;"></span>
-                                <span style="background-color: #696969;"></span>
-                                <span style="background-color: #454545;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Design Tools</h5>
+                                <div class="images-flex">
+                                    <img src="/img/projects/branding/Logo AI.png" alt="">
+                                    <img src="/img/projects/branding/Logo Figma.png" alt="">
+                                    <img src="/img/projects/branding/Logo PS.png" alt="">
+                                </div>
                             </div>
-                            <p>Neutral</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Wireframes</h5>
-                    <div class="images-flex two-cols">
-                        <img src="/img/projects/branding/Home - Introduction.png" alt="challenges">
-                        <img src="/img/projects/branding/Home - What I do.png" alt="challenges">
-                        <img src="/img/projects/branding/Home - Contact.png" alt="challenges">
-                        <img src="/img/projects/branding/Experience - Projects.png" alt="challenges">
-                        <img src="/img/projects/branding/Experience - Project details.png" alt="challenges">
-                        <img src="/img/projects/branding/About me.png" alt="challenges">
-                        <img src="/img/projects/branding/Contact.png" alt="challenges">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Mockups</h5>
-                    <a href="https://preview.uxpin.com/af45ada679be2ca0c86f5e510d4f8e44c077a0ac#/pages/163531103">UXpin File</a>
-                </div>
-            </div>
-        </section>
+            
+                        <div class="row mt-2">
+                            <div class="col-12 margin-2">
+                                <h5 class="sub-title">Initial thumbnails</h5>
+                                <div class="images-grid">
+                                    <img src="/img/projects/branding/thumbnails.jpeg" alt="">
+                                    <img src="/img/projects/branding/thumbnails-2.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">First sketches</h5>
+                                <div class="images-grid">
+                                    <img src="/img/projects/branding/sketch-1.png" alt="">
+                                    <img src="/img/projects/branding/sketch-2.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Sketch after feedback</h5>
+                                <div class="images-grid">
+                                    <img src="/img/projects/branding/final.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Logo</h5>
+                                <div class="images-flex">
+                                    <img src="/img/projects/branding/logo.svg" alt="" class="logo-showcase">
+                                    <img src="/img/projects/branding/logo-grid.svg" alt="" class="logo-showcase">
+                                </div>
+                            </div>
+                        </div>
+            
+            
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Typography</h5>
+                                <p class="margin-2">I wanted to create a modern and futuristic feeling for the portfolio. So I choose the combination of Aldrich and Asap typography for my website.</p>
+                            </div>
+                            <div class="col-12">
+                                <div class="images-flex typography-example f-col f-align-top">
+                                    <h1>Aldrich</h1>
+                                    <h2>Asap</h2>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Colour Pallete</h5>
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #3d405b;"></span>
+                                        </div>
+                                        <p>Primary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #81b29a;"></span>
+                                        </div>
+                                        <p>Secondary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #e07a5f;"></span>
+                                            <span style="background-color: #f2cc8f;"></span>
+                                        </div>
+                                        <p>Accent</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #f4f1de;"></span>
+                                            <span style="background-color: #b4b4b4;"></span>
+                                            <span style="background-color: #696969;"></span>
+                                            <span style="background-color: #454545;"></span>
+                                        </div>
+                                        <p>Neutral</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Wireframes</h5>
+                                <div class="images-flex two-cols">
+                                    <img src="/img/projects/branding/Home - Introduction.png" alt="challenges">
+                                    <img src="/img/projects/branding/Home - What I do.png" alt="challenges">
+                                    <img src="/img/projects/branding/Home - Contact.png" alt="challenges">
+                                    <img src="/img/projects/branding/Experience - Projects.png" alt="challenges">
+                                    <img src="/img/projects/branding/Experience - Project details.png" alt="challenges">
+                                    <img src="/img/projects/branding/About me.png" alt="challenges">
+                                    <img src="/img/projects/branding/Contact.png" alt="challenges">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Mockups</h5>
+                                <a href="https://preview.uxpin.com/af45ada679be2ca0c86f5e510d4f8e44c077a0ac#/pages/163531103">UXpin File</a>
+                            </div>
+                        </div>
+                    </section>
+        </div>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/js/main.js"></script>
 </body>
 </html>

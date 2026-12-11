@@ -1,376 +1,341 @@
 @import "../main.scss";
 
-.home::before {
-    position: absolute;
+// ─── Home page: scroll-snap layout ───────────────────────────
+body.page-home {
+    overflow: hidden;
     height: 100vh;
-    width: 100%;
-    top: -64px;
+
+    @include responsive(tablet) {
+        overflow: auto;
+        height: auto;
+    }
+}
+
+.page-snap {
+    height: calc(100vh - #{$nav-height} - #{$footer-height});
+    margin-top: $nav-height;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+
+    @include responsive(tablet) {
+        scroll-snap-type: none;
+        overflow-y: auto;
+        height: auto;
+    }
+}
+
+.snap-section {
+    scroll-snap-align: start;
+    height: calc(100vh - #{$nav-height} - #{$footer-height});
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include responsive(tablet) {
+        height: auto;
+        min-height: 0;
+        padding: 4rem 0;
+    }
+
+    @include responsive(phone) {
+        padding: 2.5rem 0;
+    }
+}
+
+// ─── Background texture ───────────────────────────────────────
+.page-home::before {
     content: ' ';
-    opacity: 0.2;
+    position: fixed;
+    inset: 0;
+    opacity: 0.06;
     background: 10% / auto repeat url("/img/background.svg");
+    pointer-events: none;
+    z-index: 0;
 }
 
-.home {
-    background-color: #FCFCFC;
-}
+.page-snap { position: relative; z-index: 1; }
 
-.main-header-wrapper {
-    display: flex;
-    justify-content: center;
-    @media screen and (max-width: 1350px) {
-        .logo {
-            padding-left: 32px;
-        }
-        .header__content {
-            padding-right: 32px;
-        }
-    }
-}
-
-aside {
-    position: fixed;
-    right: 64px;
-}
-
-.scroll-menu-wrapper {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.scroll-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 60px;
-    position: fixed;
-    margin-left: auto;
-    top: 50%;
-    transform: translateY(-50%);
-    right: calc((100vw - 1312px) / 2 );
-
-    &__item {
-        content: '';
-        width: 60px;
-        height: 60px;
-        border: 4px solid $dark-blue-colour;
-        border-radius: 50%;
-        position: relative;
-        cursor: pointer;
-
-        a {
-            height: 100%;
-            width: 100%;
-            display: inline-block;
-        }
-
-        &.active::after {
-            position: absolute;
-            width: 80%;
-            height: 80%;
-            content: '';
-            background-color: $dark-blue-colour;
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-        }
-    }
-}
-
-#home, #links, #contact > .fp-overflow {
-    padding-top: 250px;
-    padding-bottom: 80px;
-    justify-content: start;
-
-    @include responsive(tablet) {
-        padding-top: 220px;
-    }
-
-    @include responsive(phone) {
-        padding-top: 200px;
-    }
-    @include responsive(sphone) {
-        padding-top: 180px;
-    }
-}
-
-
-#home {
-    justify-content: start;
-    .fp-overflow {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        width: 100%;
-        height: 100%;
-        justify-content: space-evenly;
-        padding-bottom: 50px;
-    }
-    h2 {
-        align-self: flex-end;
-        text-align: right;
-        margin-top: 32px;
-        margin-right: 80px;
-        max-width: 930px;
-    }
-
-    figure {
-        overflow: hidden;
-        width: 220px;
-        height: 220px;
-        border-radius: 1rem;
-        img {
-            object-fit: cover;
-            height: inherit;
-            width: inherit;
-            object-position: center 33%;
-        }
-    }
-
-    @include responsive(big-desktop) {
-        h2 {
-            margin-right: 0;
-        }
-    }
-
-    @media (max-width: 1600px) {
-        h2 {
-            margin-right: 120px;
-        }
-    }
-
-    @include responsive(desktop) {
-        h2 {
-            margin-right: 170px;
-        }
-        .fp-overflow {
-            gap: 64px;
-        }
-    }
-
-    @include responsive(tablet) {
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 32px;
-        h2 {
-            margin-right: 0px;
-        }
-        figure {
-            width: 200px;
-            height: 200px;
-        }
-    }
-
-    @include responsive(phone) {
-        .fp-overflow {
-            align-items: center;
-            gap: 32px;
-        }
-        figure {
-            width: 150px;
-            height: 150px;
-        }
-
-        h4, h2 {
-            text-align: center;
-            margin-right: 0;
-        }
-    }
-}
-
-#links {
-    .fp-overflow {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        height: 100%;
-        justify-content: space-evenly;
-        overflow: visible;
-    }
-
-    .subtitle-wrapper {
-        display: flex;
-        justify-content: center;
-        * {
-            max-width: 600px;
-        }
-    }
-
-    .links {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        gap: 48px;
-
-        @include responsive(phone) {
-            gap: 32px;
-        }
-        @include responsive(sphone) {
-            gap: 8px;
-        }
-    }
-
-
-    .project-link {
-        width: 180px;
-        height: 200px;
-        background-color: white;
-        box-shadow: 0px 1px 2px rgba($color: #000000, $alpha: 0.2);
-        display: flex;
-        flex-direction: column;
+// ─── Hero ─────────────────────────────────────────────────────
+.snap-hero {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: center;
-        padding: 16px;
-        border-radius: 16px;
-        cursor: pointer;
-        transition: transform 0.2s ease-in-out;
-
-
-        &:hover {
-            transform: scale(1.05);
-        }
-
-        &__image {
-            margin-top: 20px;
-            max-height: 100px;
-        }
-
-        &__title {
-            margin-top: auto;
-            flex-grow: 0;
-        }
-
-        @include responsive(tablet) {
-            width: 160px;
-            height: 180px;
-        }
-    
-        @include responsive(phone) {
-            width: 150px;
-            height: 160px;
-
-            &__image { 
-                max-width: 80%;
-                margin-top: 0px;
-            }
-
-            &__title {
-                font-size: 0.8rem;
-            }
-        }
-        @include responsive(sphone) {
-            &__image { 
-                max-width: 100%;
-                margin-top: 0px;
-            }
-            min-width: 100px;
-            height: 120px;
-        }
-
+        gap: 4rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
     }
 }
 
-#contact {
-    gap: 16px;
-    padding-top: 0;
-    padding-bottom: 0;
-    .fp-overflow {
-        height: 100%;
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: $primary-font-family;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $sage-dark;
+    // Fade in first, then pulse gently once the entrance finishes
+    animation: fadeUp 0.6s ease both, blink 2.4s ease-in-out 0.6s infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: fadeUp 0.6s ease both;
+    }
+
+    &::before {
+        content: '';
+        display: block;
+        width: 2rem;
+        height: 2px;
+        background-color: $acapulco-colour;
+        flex-shrink: 0;
+    }
+}
+
+.hero__name {
+    animation: fadeUp 0.6s 0.08s ease both;
+}
+
+.hero__role {
+    font-family: $primary-font-family;
+    font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+    color: $secondary-black;
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.6s 0.16s ease both;
+}
+
+.hero__tagline {
+    font-size: 1.25rem;
+    color: $tundora-colour;
+    max-width: 500px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.24s ease both;
+}
+
+.hero__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+    animation: fadeUp 0.6s 0.32s ease both;
+}
+
+.hero__media {
+    position: relative;
+    flex-shrink: 0;
+    animation: fadeIn 0.7s 0.2s ease both;
+}
+
+.hero__photo {
+    width: 270px;
+    height: 330px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+}
+
+.hero__badge {
+    position: absolute;
+    bottom: -1rem;
+    left: -1rem;
+    background-color: $acapulco-colour;
+    color: $off-white;
+    padding: 0.625rem 1.125rem;
+    border-radius: $radius-md;
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: $shadow-sm;
+    white-space: nowrap;
+}
+
+@include responsive(tablet) {
+    .snap-hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .hero__media { order: -1; margin: 0 auto; }
+    .hero__eyebrow { justify-content: center; }
+    .hero__tagline { text-align: left; margin: 0 auto; }
+    .hero__actions { justify-content: center; }
+
+    .hero__photo { width: 200px; height: 240px; }
+    .hero__badge  { display: none; }
+}
+
+@include responsive(phone) {
+    .hero__photo { width: 160px; height: 195px; }
+}
+
+// ─── Section divider ─────────────────────────────────────────
+.snap-section .section-divider {
+    border: none;
+    border-top: 1px solid $gray-200;
+    margin: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+// ─── Services snap section ───────────────────────────────────
+.snap-services {
+    .container {
         display: flex;
         flex-direction: column;
+        gap: 2.5rem;
+    }
+}
+
+.services__header {
+    text-align: center;
+
+    h2 { margin-bottom: 0.75rem; }
+}
+
+.services__subtitle {
+    font-size: 1.25rem;
+    color: $secondary-black;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.services__cards {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background-color: $white;
+    border-radius: $radius-lg;
+    padding: 2rem 1.75rem;
+    width: 190px;
+    box-shadow: $shadow-sm;
+    text-decoration: none;
+    color: inherit;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform $ease, box-shadow $ease, border-color $ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-md;
+        border-color: $acapulco-colour;
     }
 
-    .contact {
+    &__image {
+        height: 80px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    &__title {
+        font-family: $primary-font-family;
+        font-size: 0.875rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $dark-blue-colour;
+        text-align: center;
+    }
+}
+
+// ─── Tech Stack ───────────────────────────────────────────────
+.tech-stack {
+    text-align: center;
+
+    &__label { margin-bottom: 1rem; }
+
+    &__pills {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 80px;
-        &__title {
-            max-width: 350px;
-        }
+        gap: 0.5rem;
+        max-width: 640px;
+        margin: 0 auto;
     }
-    
-    .indicator {
-        margin-top: auto;
-        padding-bottom: 16px;
-        display: flex;
-        gap: 8px
+}
+
+.tech-pill {
+    padding: 0.4rem 1rem;
+    border: 1.5px solid $gray-200;
+    border-radius: $radius-full;
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $secondary-black;
+    background-color: $white;
+    transition: border-color $ease, color $ease, background-color $ease;
+
+    &:hover {
+        border-color: $dark-blue-colour;
+        color: $dark-blue-colour;
+        background-color: $gray-50;
     }
+}
 
-    @include responsive(desktop) {
-
+// ─── Contact snap section ────────────────────────────────────
+.snap-contact {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
     }
 
     @include responsive(tablet) {
-        .form-control {
-            display: flex;
-            flex-direction: column;
-            .input-field {
-                width: auto;
-            }
-        }
-    }
-
-    @include responsive(phone) {
-        .contact {
-            margin-top: 0;
-            flex-direction: column;
-            gap: 32px;
-            margin-bottom: 32px;
+        .container {
+            grid-template-columns: 1fr;
+            gap: 3rem;
         }
     }
 }
 
+.contact-section__heading { margin-bottom: 0.75rem; }
 
-// Form styles
-
-.form-control {
-    .input-label {
-        display: block;
-        margin-bottom: 1rem;
-        font-size: 1.25rem;
-    }
-
-    .input-field {
-        width: 100%;
-        border: 2px solid $light-gray;
-        border-radius: 8px;
-        padding: 16px 24px 12px 24px;
-        font-size: 1.25rem;
-        color: $tundora-colour;
-        outline: none;
-        transition: border-color 0.2s ease-in-out;
-
-        &:focus {
-            border-color: $dark-blue-colour;
-        }
-    }
-
-    &:not(:last-child) {
-        margin-bottom: 1.5rem; 
-    }
+.contact-section__desc {
+    color: $secondary-black;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
 }
 
-.form-actions {
+.contact-section__links {
     display: flex;
-    justify-content: center;
     flex-direction: column;
-    align-items: center
 }
 
-.button {
-    @extend .heading-4;
-    padding: 16px 24px;
+.contact-alt-link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    text-decoration: none;
+    color: $dark-blue-colour;
+    font-family: $primary-font-family;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid $gray-100;
+    transition: color $ease, gap $ease;
 
-    &-primary {
-        // primary button using $acapulco-colour
-        background-color: $acapulco-colour;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background-color 0.2s ease-in-out;
-
-        &:hover {
-            background-color: darken($acapulco-colour, 10%);
-        }
+    &:hover {
+        color: $terracota-colour;
+        gap: 1.125rem;
     }
 }

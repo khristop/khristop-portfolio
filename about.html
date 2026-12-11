@@ -3,69 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
-    <title>About Kevin Garcia</title>
+    <meta name="description" content="Learn about Kevin Garcia — UI/UX Designer and Software Developer with 9+ years of experience building digital products.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="About — Kevin Garcia">
+    <meta property="og:description" content="Learn about Kevin Garcia — UI/UX Designer and Software Developer with 9+ years of experience building digital products.">
+    <title>About — Kevin Garcia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/about.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="about">
-    <nav class="diagonal-nav">
-        <div class="burger-menu">
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
+<body class="page-about">
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link active" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
         </div>
-        <ul class="links">
-            <li><a class="dark-blue-bg" href="/">Home</a></li>
-            <li><a class="green-bg" href="/about.html">About me</a></li>
-            <li><a class="orange-bg" href="/projects.html">Work</a></li>
-            <li><a class="dark-blue-bg" href="/index.html#contact">Contact</a></li>
-        </ul>
     </nav>
 
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="header__content">
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
+
+    <main class="page-body">
+        <section class="about-hero container" aria-labelledby="about-heading">
+            <div class="about-hero__inner">
+                <div class="about-hero__content reveal">
+                    <div class="about-hero__eyebrow">About me</div>
+                    <h1 id="about-heading">Who is Kevin Garcia?</h1>
+                    <p class="about-hero__bio">
+                        An experienced web developer with 5+ years of experience and a passion for creating elegant solutions to complex web application problems. An analytical thinker who loves refining architecture and methodologies to improve application performance and user experience.
+                    </p>
+                    <p class="about-hero__bio">
+                        A team player who has mentored other engineers to foster the adoption of best practices in development. I have a track record of creating enterprise web apps that gracefully scale across devices and browsers.
+                    </p>
+                    <div class="about-hero__cta">
+                        <a href="/projects.html" class="btn btn-primary">See My Work</a>
+                        <a href="/#contact" class="btn btn-outline">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="about-hero__photo-wrap reveal reveal-delay-1">
+                    <img src="/img/me.jpg" alt="Kevin Garcia" class="about-hero__photo" width="360">
+                </div>
             </div>
-        </header>
+        </section>
 
-        <section id="about-me" class="content">
-            <h1>Who is Kevin Garcia?</h1>
-            <p class="text-white">
-                An experienced web developer with 5+ years of experience and a passion for creating elegant solutions to complex web application problems. An analytical thinker who loves refining architecture and methodologies to improve application performance and user experience. A team player who has mentored other engineers to foster the adoption of best practices in development. A track record of creating enterprise web apps that gratefully scale across devices and browsers.
-            </p>
-            <h3>My hobbies</h3>
+        <section class="skills-section container" aria-labelledby="skills-heading">
+            <h2 class="skills-section__heading reveal" id="skills-heading">Skills &amp; Tools</h2>
+            <div class="skills-grid">
+                <div class="skill-group reveal reveal-delay-1">
+                    <p class="skill-group__label">Design</p>
+                    <div class="skill-pills">
+                        <span class="skill-pill">Figma</span>
+                        <span class="skill-pill">UI Design</span>
+                        <span class="skill-pill">UX Research</span>
+                        <span class="skill-pill">Prototyping</span>
+                        <span class="skill-pill">Design Systems</span>
+                        <span class="skill-pill">Accessibility</span>
+                    </div>
+                </div>
+                <div class="skill-group reveal reveal-delay-2">
+                    <p class="skill-group__label">Development</p>
+                    <div class="skill-pills">
+                        <span class="skill-pill">HTML5</span>
+                        <span class="skill-pill">CSS / SASS</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">React</span>
+                        <span class="skill-pill">TypeScript</span>
+                        <span class="skill-pill">Node.js</span>
+                        <span class="skill-pill">Git</span>
+                        <span class="skill-pill">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <ul class="hobbies">
-                <li class="hobbie">
-                    <img src="/img/coffee.png" alt="coffe" width="64">
+        <section class="hobbies-section container" aria-labelledby="hobbies-heading">
+            <h3 class="hobbies-section__heading reveal" id="hobbies-heading">Outside of work</h3>
+            <ul class="hobbies-list reveal reveal-delay-1">
+                <li class="hobby-item">
+                    <img src="/img/coffee.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Coffee</span>
                 </li>
-                <li class="hobbie">
-                    <img src="/img/cup.png" alt="coffe cup" width="64">
+                <li class="hobby-item">
+                    <img src="/img/cup.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Brewing</span>
                 </li>
-                <li class="hobbie">
-                    <img src="/img/filter.png" alt="coffe filter" width="64">
+                <li class="hobby-item">
+                    <img src="/img/filter.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Pour Over</span>
+                </li>
+                <li class="hobby-item">
+                    <img src="/img/3dprinting.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">3D Printing</span>
+                </li>
+                <li class="hobby-item">
+                    <img src="/img/biking.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Biking</span>
+                </li>
+                <li class="hobby-item">
+                    <img src="/img/gaming.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Gaming</span>
+                </li>
+                <li class="hobby-item">
+                    <img src="/img/cooking.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Cooking</span>
+                </li>
+                <li class="hobby-item">
+                    <img src="/img/photography.png" alt="" width="56" aria-hidden="true">
+                    <span class="hobby-item__label">Photography</span>
                 </li>
             </ul>
         </section>
 
     </main>
 
-    <footer class="footer">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
 

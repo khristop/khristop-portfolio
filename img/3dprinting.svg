@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+  <!-- Left pillar -->
+  <rect x="10" y="10" width="11" height="64" rx="4" fill="#D0D0D0" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Right pillar -->
+  <rect x="79" y="10" width="11" height="64" rx="4" fill="#D0D0D0" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Top crossbar -->
+  <rect x="10" y="10" width="80" height="11" rx="4" fill="#D0D0D0" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Print bed -->
+  <rect x="10" y="74" width="80" height="10" rx="4" fill="#BEBEBE" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Print head body -->
+  <rect x="33" y="24" width="34" height="17" rx="5" fill="#888888" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Nozzle -->
+  <polygon points="41,41 59,41 55,54 45,54" fill="#555555" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Extruded filament -->
+  <line x1="50" y1="54" x2="50" y2="63" stroke="#e07a5f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Printed object on bed -->
+  <rect x="36" y="57" width="28" height="17" rx="4" fill="#e07a5f" stroke="#1C1C1C" stroke-width="3"/>
+</svg>

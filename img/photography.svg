@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80">
+  <!-- Camera body -->
+  <rect x="8" y="22" width="84" height="52" rx="10" fill="#888888" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Viewfinder bump -->
+  <rect x="30" y="13" width="28" height="14" rx="6" fill="#888888" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Lens outer ring -->
+  <circle cx="50" cy="48" r="18" fill="#555555" stroke="#1C1C1C" stroke-width="3.5"/>
+  <!-- Lens middle ring -->
+  <circle cx="50" cy="48" r="12" fill="#3d405b" stroke="#1C1C1C" stroke-width="2.5"/>
+  <!-- Lens inner / reflection -->
+  <circle cx="50" cy="48" r="6" fill="#BEBEBE"/>
+  <circle cx="53" cy="45" r="2.5" fill="white" opacity="0.6"/>
+  <!-- Flash -->
+  <rect x="14" y="28" width="12" height="8" rx="3" fill="#f2cc8f" stroke="#1C1C1C" stroke-width="2.5"/>
+  <!-- Shutter button -->
+  <circle cx="72" cy="17" r="5" fill="#e07a5f" stroke="#1C1C1C" stroke-width="2.5"/>
+</svg>

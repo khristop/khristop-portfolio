@@ -1,12 +1,42 @@
 $primary-font-family: 'Aldrich', sans-serif;
 $secondary-font-family: 'Asap', sans-serif;
 
-// Colour pallete
+// Colour palette
 $terracota-colour: #e07a5f;
-$manhatan-colour: #f2cc8f;
-$acapulco-colour: #81b29a;
+$coral-dark:       #c9613c;
+$manhatan-colour:  #f2cc8f;
+$acapulco-colour:  #81b29a;
+$sage-dark:        #619f81;
 $dark-blue-colour: #3d405b;
-$merino-colour: #f4f1de;
-$tundora-colour: #454545;
-$secondary-black: #696969;
-$light-gray: #b4b4b4;
+$navy-hover:       #585d84;
+$merino-colour:    #f4f1de;
+$off-white:        #fcfcfc;
+$white:            #ffffff;
+$tundora-colour:   #454545;
+$secondary-black:  #696969;
+$light-gray:       #b4b4b4;
+$gray-50:          #f7f7f7;
+$gray-100:         #efefef;
+$gray-200:         #e0e0e0;
+$gray-400:         #b0b0b0;
+$gray-600:         #6b6b6b;
+
+// Layout
+$nav-height:    72px;
+$footer-height: 72px;
+$container-max: 1200px;
+
+// Shape
+$radius-sm:   6px;
+$radius-md:   12px;
+$radius-lg:   20px;
+$radius-full: 9999px;
+
+// Elevation
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+$shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.14);
+
+// Motion
+$ease:      0.2s ease;
+$ease-slow: 0.4s cubic-bezier(.4, 0, .2, 1);

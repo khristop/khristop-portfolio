@@ -1,26 +1,61 @@
 .icon {
-    content: ' ';
     display: inline-block;
-    &__large {
+    flex-shrink: 0;
+
+    // legacy sizes (used by project pages)
+    &__large,
+    &-linkedin,
+    &-github,
+    &-gmail {
         width: 48px;
         height: 48px;
-        color: inherit;
     }
 
-    &-linkedin {
-        @extend .icon__large;
-        -webkit-mask-image: url('/img/linkedin.svg');
-        mask-image: url('/img/linkedin.svg');
+    &__close {
+        background: url('/img/close.svg');
+        background-size: cover;
+        background-position: center;
     }
+}
 
-    &-github {
-        @extend .icon__large;
-        -webkit-mask-image: url('/img/github.svg');
-        mask-image: url('/img/github.svg');
+// Nav/footer icon size (26px)
+.site-nav, .site-footer, .contact-alt-link {
+    .icon-linkedin,
+    .icon-github,
+    .icon-gmail {
+        width: 26px;
+        height: 26px;
     }
-    &-gmail {
-        @extend .icon__large;
-        background-image: url('/img/gmail.svg');
-        border-radius: 50%;
-    }
+}
+
+.icon-linkedin {
+    background-color: currentColor;
+    -webkit-mask-image: url('/img/linkedin.svg');
+    mask-image: url('/img/linkedin.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-github {
+    background-color: currentColor;
+    -webkit-mask-image: url('/img/github.svg');
+    mask-image: url('/img/github.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.icon-gmail {
+    background-image: url('/img/gmail.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
 }

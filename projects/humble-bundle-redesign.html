@@ -3,323 +3,352 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - Boost Redesign">
+    <meta property="og:description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
     <title>Kevin Garcia - Boost Redesign</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="page_title">
-                <span class="small-text">UI/UX Designer</span>
-                <h3>Website redesign: Humble Bundle</h3>
-            </div>
-            <div class="header__content">
-                <a href="/projects.html">
-                    <span class="icon icon__close icon__large"></span>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
                 </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <section id="project" class="content">
-            <div class="row align-center justify-center">
-                <div class="col-5">
-                    <h5 class="sub-title">Description</h5>
-                    <p>
-                        Humble Bundle is a digital distribution platform that offers a unique approach to selling video games, ebooks, software, and other digital content. The company was founded in 2010 and has gained popularity for its pay-what-you-want pricing model and its charitable contributions.                    </p>
-                    <a href="https://www.humblebundle.com/" target="_blank" class="d-block mt-1">Website</a>
-                </div>
-                <div class="col-7 d-flex justify-center">
-                    <img src="/img/projects/humble-bundle/logo.svg" alt="Boost" height="200">
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Problem</h5>
-                    <p>
-                        The following problems were defined by using a user-centric perspective. Although, these affect directly the user experience in the website. 
-                    </p>
-                    <ul class="list">
-                        <li>
-                            Navigation and Information Architecture
-                        </li>
-                        <li>
-                            Contrast
-                        </li>
-                        <li>
-                            Colour palette
-                        </li>
-                        <li>
-                            Layout
-                        </li>
-                        <li>
-                            Readability
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Solutions</h5>
-                    <p>
-                        The following problems were defined by using a user-centric perspective. Although, these affect directly the user experience in the website. 
-                    </p>
-                    <ul class="list">
-                        <li>
-                            Improve the navigation state, the user should always know where they are
-                            
-                        </li>
-                        <li>
-                            Distinct groups of elements from other groups, mostly in cards.  
-                        </li>
-                        <li>
-                            Improve the call to actions by using contrast colours
-                        </li>
-                        <li>
-                            Improved grids, cards and background
-                        </li>
-                        <li>
-                            Avoid using a font family with thin serifs 
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="row mt-1">
-                <div class="col-12">
-                    <h5 class="sub-title">Typography</h5>
-                    <p>
-                        The website must have typography that works well with dark backgrounds. So, I choose a set of modern and robust typographies to improve readability considering the aesthetics.
-                    </p>
-                </div>
-                <div class="images-flex typography-example f-align-base mt-1">
-                    <img src="/img/projects/humble-bundle/primary-font.svg" alt="">
-                    <img src="/img/projects/humble-bundle/secondary-font.svg" alt="" >
-                </div>
-            </div>
-            <div class="row">
-                <div class="images-flex typography-example f-align-base">
-                    <img src="/img/projects/humble-bundle/typography.svg" alt="">
-                </div>
-            </div>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Colour Pallete</h5>
-                    <p>I kept the primary colours of the brand; however, I included the orange as an accent to enhance the contrast and focal point of the call to action.</p>
-                </div>
-                <div class="col-12 mt-1">
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #494F5C;"></span>
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+                                    <div class="row align-center justify-center">
+                            <div class="col-5">
+                                <h5 class="sub-title">Description</h5>
+                                <p>
+                                    Humble Bundle is a digital distribution platform that offers a unique approach to selling video games, ebooks, software, and other digital content. The company was founded in 2010 and has gained popularity for its pay-what-you-want pricing model and its charitable contributions.                    </p>
+                                <a href="https://www.humblebundle.com/" target="_blank" class="d-block mt-1">Website</a>
                             </div>
-                            <p>Primary</p>
-                        </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #F07E2C;"></span>
+                            <div class="col-7 d-flex justify-center">
+                                <img src="/img/projects/humble-bundle/logo.svg" alt="Boost" height="200">
                             </div>
-                            <p>Accent</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #27365C;"></span>
-                                <span style="background-color: #649E49;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Problem</h5>
+                                <p>
+                                    The following problems were defined by using a user-centric perspective. Although, these affect directly the user experience in the website. 
+                                </p>
+                                <ul class="list">
+                                    <li>
+                                        Navigation and Information Architecture
+                                    </li>
+                                    <li>
+                                        Contrast
+                                    </li>
+                                    <li>
+                                        Colour palette
+                                    </li>
+                                    <li>
+                                        Layout
+                                    </li>
+                                    <li>
+                                        Readability
+                                    </li>
+                                </ul>
                             </div>
-                            <p>Secondary</p>
                         </div>
-                    </div>
-                </div>
-                <div class="col-12 mt-1">
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background: linear-gradient(180deg, #D5EAEF 11.46%, #7CB7B3 36.98%, #9AA4D9 67.19%, #8D73AE 100%);"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Solutions</h5>
+                                <p>
+                                    The following problems were defined by using a user-centric perspective. Although, these affect directly the user experience in the website. 
+                                </p>
+                                <ul class="list">
+                                    <li>
+                                        Improve the navigation state, the user should always know where they are
+                                        
+                                    </li>
+                                    <li>
+                                        Distinct groups of elements from other groups, mostly in cards.  
+                                    </li>
+                                    <li>
+                                        Improve the call to actions by using contrast colours
+                                    </li>
+                                    <li>
+                                        Improved grids, cards and background
+                                    </li>
+                                    <li>
+                                        Avoid using a font family with thin serifs 
+                                    </li>
+                                </ul>
                             </div>
-                            <p>Gradient 1</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background: linear-gradient(270deg, #0B344A 14.58%, #0B57F0 50.52%, #7D0CA5 88.02%);"></span>
+                        <div class="row mt-1">
+                            <div class="col-12">
+                                <h5 class="sub-title">Typography</h5>
+                                <p>
+                                    The website must have typography that works well with dark backgrounds. So, I choose a set of modern and robust typographies to improve readability considering the aesthetics.
+                                </p>
                             </div>
-                            <p>Gradient 2</p>
+                            <div class="images-flex typography-example f-align-base mt-1">
+                                <img src="/img/projects/humble-bundle/primary-font.svg" alt="">
+                                <img src="/img/projects/humble-bundle/secondary-font.svg" alt="" >
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Home page redesign </h5>
-                    <p>
-                        The following changes were made to the home screen page:
-                    </p>
-
-                    <ul class="list">
-                        <li>
-                            Add the navigation's current state in the navigation bar. The home screen option was missing
-                        </li>
-                            
-                        <li>
-                            Improve the contrast in the search bar
-                        </li>
-                            
-                        <li>
-                            Replace the dark background with a gradient for the whole page
-                        </li>
-                            
-                        <li>
-                            Improve the appearance of the featured cards
-                        </li>
-                            
-                        <li>
-                            Reorganize the initial section emphasizing the call to action
-                        </li>
-                            
-                        <li>
-                            Use rounded corners for cards and buttons
-                        </li>
-                            
-                        <li>
-                            Update button’s colour
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-before-1.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-after-1.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-before-2.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-after-2.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-                <div class="col-6 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-before-3.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-after-3.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-                <div class="col-6 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-before-4.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/hp-after-4.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Games page redesign </h5>
-                    <p>
-                        The following changes were made to the games screen page:
-                    </p>
-                    <ul class="list">
-                        <li>
-                            Change the background for a gradient
-                        </li>
-                        <li>
-                            Include iconography next to the filtering buttons
-                        </li>
-                        <li>
-                            Update typography
-                        </li>
-                        <li>
-                            Group elements in the section about our bundles
-                        </li>
-                        <li>
-                            Improve top bar contrast and include current navigation state
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-before-1.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-after-1.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-before-2.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-after-2.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-                <div class="col-6 mt-2">
-                    <div class="comparison-image">
-                        <figure class="before">
-                            <figcaption>Before</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-before-3.png" alt="home screen before">
-                        </figure>
-                        <figure class="after">
-                            <figcaption>After</figcaption>
-                            <img src="/img/projects/humble-bundle/gp-after-3.png" alt="home screen after">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-        </section>
+                        <div class="row">
+                            <div class="images-flex typography-example f-align-base">
+                                <img src="/img/projects/humble-bundle/typography.svg" alt="">
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Colour Pallete</h5>
+                                <p>I kept the primary colours of the brand; however, I included the orange as an accent to enhance the contrast and focal point of the call to action.</p>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #494F5C;"></span>
+                                        </div>
+                                        <p>Primary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #F07E2C;"></span>
+                                        </div>
+                                        <p>Accent</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #27365C;"></span>
+                                            <span style="background-color: #649E49;"></span>
+                                        </div>
+                                        <p>Secondary</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background: linear-gradient(180deg, #D5EAEF 11.46%, #7CB7B3 36.98%, #9AA4D9 67.19%, #8D73AE 100%);"></span>
+                                        </div>
+                                        <p>Gradient 1</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background: linear-gradient(270deg, #0B344A 14.58%, #0B57F0 50.52%, #7D0CA5 88.02%);"></span>
+                                        </div>
+                                        <p>Gradient 2</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Home page redesign </h5>
+                                <p>
+                                    The following changes were made to the home screen page:
+                                </p>
+            
+                                <ul class="list">
+                                    <li>
+                                        Add the navigation's current state in the navigation bar. The home screen option was missing
+                                    </li>
+                                        
+                                    <li>
+                                        Improve the contrast in the search bar
+                                    </li>
+                                        
+                                    <li>
+                                        Replace the dark background with a gradient for the whole page
+                                    </li>
+                                        
+                                    <li>
+                                        Improve the appearance of the featured cards
+                                    </li>
+                                        
+                                    <li>
+                                        Reorganize the initial section emphasizing the call to action
+                                    </li>
+                                        
+                                    <li>
+                                        Use rounded corners for cards and buttons
+                                    </li>
+                                        
+                                    <li>
+                                        Update button’s colour
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-before-1.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-after-1.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-before-2.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-after-2.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-before-3.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-after-3.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-before-4.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/hp-after-4.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Games page redesign </h5>
+                                <p>
+                                    The following changes were made to the games screen page:
+                                </p>
+                                <ul class="list">
+                                    <li>
+                                        Change the background for a gradient
+                                    </li>
+                                    <li>
+                                        Include iconography next to the filtering buttons
+                                    </li>
+                                    <li>
+                                        Update typography
+                                    </li>
+                                    <li>
+                                        Group elements in the section about our bundles
+                                    </li>
+                                    <li>
+                                        Improve top bar contrast and include current navigation state
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-before-1.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-after-1.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-before-2.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-after-2.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="col-6 mt-2">
+                                <div class="comparison-image">
+                                    <figure class="before">
+                                        <figcaption>Before</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-before-3.png" alt="home screen before">
+                                    </figure>
+                                    <figure class="after">
+                                        <figcaption>After</figcaption>
+                                        <img src="/img/projects/humble-bundle/gp-after-3.png" alt="home screen after">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+        </div>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/js/main.js"></script>
 </body>
 </html>

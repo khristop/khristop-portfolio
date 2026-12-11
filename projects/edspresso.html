@@ -3,295 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
+    <meta name="description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - Edspresso">
+    <meta property="og:description" content="Kevin Garcia — UI/UX Designer and Software Engineer">
     <title>Kevin Garcia - Edspresso</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="page_title">
-                <span class="small-text">Full Stack Designer</span>
-                <h3>Edspresso</h3>
-            </div>
-            <div class="header__content">
-                <a href="/projects.html">
-                    <span class="icon icon__close icon__large"></span>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
                 </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <section id="project" class="content">
-            <div class="row align-center justify-center mt-2">
-                <div class="col-5">
-                    <h5 class="sub-title">Description</h5>
-                    <p>
-                        Edspresso is a web application aimed at solving the challenge faced by coffee shops in training their baristas on coffee brewing and menu creation. The application will provide informative and up-to-date courses, quizzes, and progress tracking to ensure baristas have a comprehensive understanding of coffee brewing. The goal of Edspresso is to provide an easy and efficient way for coffee shop owners to train their baristas and reduce the time and effort required to do so. 
-                    </p>
-                </div>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-                <div class="col-7 d-flex justify-center">
-                    <img src="/img/projects/edspresso/showcase.png" alt="DailyGo" height="400px">
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Background</h5>
-                    <p>
-                        Edspresso project is a project accomplished while studying at Langara College. The team was composed for 7 students, 3 designers and 4 developers. I was a full stack designer. As a full stack designer, I was in charge of creating wireframes, mockups, prototypes, UX researchs, and provide support to the development team as required.
-                    </p>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Process</h5>
-                    <p>
-                        I helped the team define the project's scope and the features we were going to implement. After defining the project goals, I worked with the design team on UX researching, running interviews, user personas, paper prototypes, mind maps, questionnaires and supervised user testing. After that, I started to work on the wireframes and the mockups for the lesson execution, lesson creation and lesson questionnaire. I created the wireframes and mockups using Figma and Adobe XD. I helped the development team with the design implementation and provided support to the team as required.
-                    </p>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Design Tools</h5>
-                    <div class="images-flex">
-                        <img src="/img/projects/edspresso/Logo AI.png" alt="">
-                        <img src="/img/projects/edspresso/Logo Figma.png" alt="">
-                        <img src="/img/projects/edspresso/Logo InDesign.png" alt="">
-                        <img src="/img/projects/edspresso/Logo PS.png" alt="">
-                        <img src="/img/projects/edspresso/adobe-xd.svg" alt="">
-                        <img src="/img/projects/edspresso/js.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Development Tools</h5>
-                    <div class="images-flex">
-                        <img src="/img/projects/edspresso/image 5.svg" alt="">
-                        <img src="/img/projects/edspresso/image 6.svg" alt="">
-                        <img src="/img/projects/edspresso/image 8.svg" alt="">
-                        <img src="/img/projects/edspresso/image 9.svg" alt="">
-                        <img src="/img/projects/edspresso/image 10.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Application architecture</h5>
-                    <div class="images-flex">
-                        <img src="/img/projects/edspresso/architecture.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12 margin-2">
-                    <h5 class="sub-title">Logo</h5>
-                    <div class="images-flex app-logo">
-                        <img src="/img/projects/edspresso/full-logo-dark.svg" alt="">
-                        <img src="/img/projects/edspresso/full-logo.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Application icon, grid and favicon</h5>
-                    <div class="images-flex app-icon">
-                        <img src="/img/projects/edspresso/app-logo.svg" alt="">
-                        <img src="/img/projects/edspresso/logo-grid.svg" alt="">
-                        <img src="/img/projects/edspresso/favicon.svg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Colour Pallete</h5>
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #10494C;"></span>
-                                <span style="background-color: #0A2C2E;"></span>
-                                <span style="background-color: #0D3A3D;"></span>
-                                <span style="background-color: #709294;"></span>
-                                <span style="background-color: #B7C8C9;"></span>
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+                                    <div class="row align-center justify-center mt-2">
+                            <div class="col-5">
+                                <h5 class="sub-title">Description</h5>
+                                <p>
+                                    Edspresso is a web application aimed at solving the challenge faced by coffee shops in training their baristas on coffee brewing and menu creation. The application will provide informative and up-to-date courses, quizzes, and progress tracking to ensure baristas have a comprehensive understanding of coffee brewing. The goal of Edspresso is to provide an easy and efficient way for coffee shop owners to train their baristas and reduce the time and effort required to do so. 
+                                </p>
                             </div>
-                            <p>Primary</p>
-                        </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #FFDAAC;"></span>
-                                <span style="background-color: #4E3311;"></span>
-                                <span style="background-color: #895A1D;"></span>
-                                <span style="background-color: #FFF0DE;"></span>
-                                <span style="background-color: #FFFBF7;"></span>
+            
+                            <div class="col-7 d-flex justify-center">
+                                <img src="/img/projects/edspresso/showcase.png" alt="DailyGo" height="400px">
                             </div>
-                            <p>Secondary</p>
                         </div>
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #FF9B57;"></span>
-                                <span style="background-color: #AB5114;"></span>
-                                <span style="background-color: #FFB989;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Background</h5>
+                                <p>
+                                    Edspresso project is a project accomplished while studying at Langara College. The team was composed for 7 students, 3 designers and 4 developers. I was a full stack designer. As a full stack designer, I was in charge of creating wireframes, mockups, prototypes, UX researchs, and provide support to the development team as required.
+                                </p>
                             </div>
-                            <p>Accent</p>
                         </div>
-                    </div>
-                </div>
-
-                <div class="col-12 mt-2">
-                    <div class="palette">
-                        <div class="color-palette-item">
-                            <div class="color-group">
-                                <span style="background-color: #171717;"></span>
-                                <span style="background-color: #4E4F54;"></span>
-                                <span style="background-color: #949499;"></span>
-                                <span style="background-color: #E1E2E3;"></span>
-                                <span style="background-color: #F4F4F4;"></span>
-                                <span style="background-color: #F9F9FB;"></span>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Process</h5>
+                                <p>
+                                    I helped the team define the project's scope and the features we were going to implement. After defining the project goals, I worked with the design team on UX researching, running interviews, user personas, paper prototypes, mind maps, questionnaires and supervised user testing. After that, I started to work on the wireframes and the mockups for the lesson execution, lesson creation and lesson questionnaire. I created the wireframes and mockups using Figma and Adobe XD. I helped the development team with the design implementation and provided support to the team as required.
+                                </p>
                             </div>
-                            <p>Neutral</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Typography</h5>
-                    <p class="margin-2">We used Komet as primary typeface and Source Sans Pro as secondary typeface.</p>
-                    <div class="images-flex typography-example f-col f-align-top">
-                        <img src="/img/projects/edspresso/primary-font.svg" alt="">
-                        <img class="mt-2" src="/img/projects/edspresso/secondary-font.svg" alt="" >
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Iconography</h5>
-                    <p class="margin-2">We created our icons from scratch, aiming for readability.</p>
-                    <div class="images-flex typography-example f-col f-align-top">
-                        <img src="/img/projects/edspresso/icons.svg" alt="">
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-2">
-                <div class="col-12 margin-2">
-                    <h5 class="sub-title">UI components</h5>
-                    <p>We created all the components from scratch, following the material angular design system.</p>
-                </div>
-                <div class="col-12 margin-2">
-                    <div class="images-flex">
-                        <figure class="labeled-image">
-                            <figcaption>Buttons</figcaption>
-                            <img src="/img/projects/edspresso/buttons.svg" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Checkboxe</figcaption>
-                            <img src="/img/projects/edspresso/component-1.png" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Radio button</figcaption>
-                            <img src="/img/projects/edspresso/component-2.png" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Breadcrumbs</figcaption>
-                            <img src="/img/projects/edspresso/component-3.png" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Charts</figcaption>
-                            <img src="/img/projects/edspresso/charts.svg" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Breadcrumbs</figcaption>
-                            <img src="/img/projects/edspresso/Snackbar.png" alt="component">
-                        </figure>
-        
-                    </div>
-                </div>
-                <div class="col-12 margin-2">
-                    <div class="images-flex">
-    
-                        <figure class="labeled-image">
-                            <figcaption>Cards</figcaption>
-                            <img src="/img/projects/edspresso/card.png" alt="component">
-                        </figure>
-                        <figure class="labeled-image">
-                            <figcaption>Stepper</figcaption>
-                            <img src="/img/projects/edspresso/Stepper.png" alt="component">
-                        </figure>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Wireframes</h5>
-                    <div class="images-flex two-cols">
-                        <img src="/img/projects/edspresso/Training Details - Desktop.png" alt="challenges">
-                        <img src="/img/projects/edspresso/Training Execution - Desktop.png" alt="challenges">
-                        <img src="/img/projects/edspresso/Training Test - Desktop.png" alt="challenges">
-                        <img src="/img/projects/edspresso/wf-1.png" alt="challenges">
-                        <img src="/img/projects/edspresso/Test - Desktop.png" alt="challenges">
-                        <img src="/img/projects/edspresso/Test - Desktop-1.png" alt="challenges">
-                        <img src="/img/projects/edspresso/Test - Desktop-2.png" alt="challenges">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Mockups Desktop App</h5>
-                </div>
-                <div class="col-12">
-                    <div class="images-flex two-cols">
-                        <img src="/img/projects/edspresso/Lesson Details - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Details - Mentor Verification Completed - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Step - Quiz Step - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Details - Quiz Completed - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Quiz - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Results - Success - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Results - Fail - Desktop.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Results Expanded - Success - Desktop.png" alt="lesson">
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <h5 class="sub-title">Mockups Mobile App</h5>
-                </div>
-                <div class="col-12">
-                    <div class="images-flex">
-                        <img src="/img/projects/edspresso/Lesson Details - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Details - Mentor Verification Completed - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Details - Quiz Completed - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Quiz - First Question - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Quiz - Third Question - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Quiz - Fifth Question - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Results - Mobile.png" alt="lesson">
-                        <img src="/img/projects/edspresso/Lesson Results Expanded - Mobile.png" alt="lesson">
-                    </div>
-                </div>
-            </div>
-
-        </section>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Design Tools</h5>
+                                <div class="images-flex">
+                                    <img src="/img/projects/edspresso/Logo AI.png" alt="">
+                                    <img src="/img/projects/edspresso/Logo Figma.png" alt="">
+                                    <img src="/img/projects/edspresso/Logo InDesign.png" alt="">
+                                    <img src="/img/projects/edspresso/Logo PS.png" alt="">
+                                    <img src="/img/projects/edspresso/adobe-xd.svg" alt="">
+                                    <img src="/img/projects/edspresso/js.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Development Tools</h5>
+                                <div class="images-flex">
+                                    <img src="/img/projects/edspresso/image 5.svg" alt="">
+                                    <img src="/img/projects/edspresso/image 6.svg" alt="">
+                                    <img src="/img/projects/edspresso/image 8.svg" alt="">
+                                    <img src="/img/projects/edspresso/image 9.svg" alt="">
+                                    <img src="/img/projects/edspresso/image 10.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Application architecture</h5>
+                                <div class="images-flex">
+                                    <img src="/img/projects/edspresso/architecture.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12 margin-2">
+                                <h5 class="sub-title">Logo</h5>
+                                <div class="images-flex app-logo">
+                                    <img src="/img/projects/edspresso/full-logo-dark.svg" alt="">
+                                    <img src="/img/projects/edspresso/full-logo.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Application icon, grid and favicon</h5>
+                                <div class="images-flex app-icon">
+                                    <img src="/img/projects/edspresso/app-logo.svg" alt="">
+                                    <img src="/img/projects/edspresso/logo-grid.svg" alt="">
+                                    <img src="/img/projects/edspresso/favicon.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Colour Pallete</h5>
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #10494C;"></span>
+                                            <span style="background-color: #0A2C2E;"></span>
+                                            <span style="background-color: #0D3A3D;"></span>
+                                            <span style="background-color: #709294;"></span>
+                                            <span style="background-color: #B7C8C9;"></span>
+                                        </div>
+                                        <p>Primary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #FFDAAC;"></span>
+                                            <span style="background-color: #4E3311;"></span>
+                                            <span style="background-color: #895A1D;"></span>
+                                            <span style="background-color: #FFF0DE;"></span>
+                                            <span style="background-color: #FFFBF7;"></span>
+                                        </div>
+                                        <p>Secondary</p>
+                                    </div>
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #FF9B57;"></span>
+                                            <span style="background-color: #AB5114;"></span>
+                                            <span style="background-color: #FFB989;"></span>
+                                        </div>
+                                        <p>Accent</p>
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="col-12 mt-2">
+                                <div class="palette">
+                                    <div class="color-palette-item">
+                                        <div class="color-group">
+                                            <span style="background-color: #171717;"></span>
+                                            <span style="background-color: #4E4F54;"></span>
+                                            <span style="background-color: #949499;"></span>
+                                            <span style="background-color: #E1E2E3;"></span>
+                                            <span style="background-color: #F4F4F4;"></span>
+                                            <span style="background-color: #F9F9FB;"></span>
+                                        </div>
+                                        <p>Neutral</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Typography</h5>
+                                <p class="margin-2">We used Komet as primary typeface and Source Sans Pro as secondary typeface.</p>
+                                <div class="images-flex typography-example f-col f-align-top">
+                                    <img src="/img/projects/edspresso/primary-font.svg" alt="">
+                                    <img class="mt-2" src="/img/projects/edspresso/secondary-font.svg" alt="" >
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Iconography</h5>
+                                <p class="margin-2">We created our icons from scratch, aiming for readability.</p>
+                                <div class="images-flex typography-example f-col f-align-top">
+                                    <img src="/img/projects/edspresso/icons.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row mt-2">
+                            <div class="col-12 margin-2">
+                                <h5 class="sub-title">UI components</h5>
+                                <p>We created all the components from scratch, following the material angular design system.</p>
+                            </div>
+                            <div class="col-12 margin-2">
+                                <div class="images-flex">
+                                    <figure class="labeled-image">
+                                        <figcaption>Buttons</figcaption>
+                                        <img src="/img/projects/edspresso/buttons.svg" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Checkboxe</figcaption>
+                                        <img src="/img/projects/edspresso/component-1.png" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Radio button</figcaption>
+                                        <img src="/img/projects/edspresso/component-2.png" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Breadcrumbs</figcaption>
+                                        <img src="/img/projects/edspresso/component-3.png" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Charts</figcaption>
+                                        <img src="/img/projects/edspresso/charts.svg" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Breadcrumbs</figcaption>
+                                        <img src="/img/projects/edspresso/Snackbar.png" alt="component">
+                                    </figure>
+                    
+                                </div>
+                            </div>
+                            <div class="col-12 margin-2">
+                                <div class="images-flex">
+                
+                                    <figure class="labeled-image">
+                                        <figcaption>Cards</figcaption>
+                                        <img src="/img/projects/edspresso/card.png" alt="component">
+                                    </figure>
+                                    <figure class="labeled-image">
+                                        <figcaption>Stepper</figcaption>
+                                        <img src="/img/projects/edspresso/Stepper.png" alt="component">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Wireframes</h5>
+                                <div class="images-flex two-cols">
+                                    <img src="/img/projects/edspresso/Training Details - Desktop.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/Training Execution - Desktop.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/Training Test - Desktop.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/wf-1.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/Test - Desktop.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/Test - Desktop-1.png" alt="challenges">
+                                    <img src="/img/projects/edspresso/Test - Desktop-2.png" alt="challenges">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Mockups Desktop App</h5>
+                            </div>
+                            <div class="col-12">
+                                <div class="images-flex two-cols">
+                                    <img src="/img/projects/edspresso/Lesson Details - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Details - Mentor Verification Completed - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Step - Quiz Step - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Details - Quiz Completed - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Quiz - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Results - Success - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Results - Fail - Desktop.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Results Expanded - Success - Desktop.png" alt="lesson">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="sub-title">Mockups Mobile App</h5>
+                            </div>
+                            <div class="col-12">
+                                <div class="images-flex">
+                                    <img src="/img/projects/edspresso/Lesson Details - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Details - Mentor Verification Completed - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Details - Quiz Completed - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Quiz - First Question - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Quiz - Third Question - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Quiz - Fifth Question - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Results - Mobile.png" alt="lesson">
+                                    <img src="/img/projects/edspresso/Lesson Results Expanded - Mobile.png" alt="lesson">
+                                </div>
+                            </div>
+                        </div>
+            
+                    </section>
+        </div>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
+
+    <script src="/js/main.js"></script>
 </body>
 </html>

@@ -1,161 +1,147 @@
 @import "../main.scss";
 
-#projects {
-    padding-top: 80px;
+// ─── Page body offset ─────────────────────────────────────────
+.page-work .page-body {
+    padding-top: calc(#{$nav-height} + 1rem);
+    padding-bottom: $footer-height;
+    min-height: calc(100vh - #{$nav-height} - #{$footer-height});
+}
+
+// ─── Projects Section ─────────────────────────────────────────
+.projects-section {
+    padding: 3rem 0 6rem;
+
+    &__header {
+        margin-bottom: 2rem;
+
+        h1 { margin-bottom: 0.5rem; }
+
+        p {
+            font-size: 1.25rem;
+            color: $secondary-black;
+        }
+    }
+}
+
+// ─── Filters ─────────────────────────────────────────────────
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.filter {
+    padding: 0.5rem 1.125rem;
+    background-color: $gray-100;
+    border-radius: $radius-full;
+    font-family: $primary-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $secondary-black;
+    border: none;
+    cursor: pointer;
+    transition: background-color $ease, color $ease;
+
+    &:hover {
+        background-color: $gray-200;
+        color: $dark-blue-colour;
+    }
+
+    &.active {
+        background-color: $dark-blue-colour;
+        color: $off-white;
+    }
+}
+
+// ─── Project List ─────────────────────────────────────────────
+.project-list {
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    padding-bottom: 180px;
-    min-height: calc(100vh - 120px - 64px - 80px - 128px);
-    p {
-        max-width: 880px;
-        line-height: 32px;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    border-radius: $radius-md;
+    border-bottom: 1px solid $gray-100;
+    transition: background-color $ease, transform $ease;
+    position: relative;
+    overflow: hidden;
+
+    &:last-child { border-bottom: none; }
+
+    &:hover {
+        background-color: $gray-50;
+        transform: translateX(4px);
     }
 
-    .hobbies {
+    &::after {
+        content: '→';
+        position: absolute;
+        right: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%) translateX(8px);
+        font-size: 1.5rem;
+        color: $terracota-colour;
+        opacity: 0;
+        transition: opacity $ease, transform $ease;
+    }
+
+    &:hover::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+
+    &__logo {
+        width: 140px;
+        height: 120px;
+        flex-shrink: 0;
         display: flex;
-        gap: 16px;
         align-items: center;
+        justify-content: center;
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
     }
 
-    .project-list {
-        overflow-y: auto;
-    }
-
-    .project {
-        padding: 32px;
+    &__info {
         display: flex;
-        gap: 32px;
-        position: relative;
-        overflow: hidden;
-        text-decoration: none;
-        color: inherit;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
 
-        &__info {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            cursor: pointer;
+        h3 {
+            font-size: 2rem;
+            color: $dark-blue-colour;
+            transition: color $ease;
         }
 
-
-        &:not(:last-child) {
-            border-bottom: 2px solid whitesmoke;
-        }
-        // create a pseudo element that will be positioned on the bottom right corner of the .project element triangle shaped
-        &::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 0;
-            height: 0;
-            border-style: solid;
-            border-width: 0 0 32px 32px;
-            border-color: transparent transparent lightgray transparent;
-            animation: identifier 1s infinite;
-            z-index: -1;
-        }
-
-        &:hover {
-            &::after {
-                animation: expand 0.4s ease-in-out forwards;
-            }
-        }
-
-
-        &__logo {
-            flex-shrink: 0;
-            flex-grow: 0;
-            flex-basis: 150px;
-            width: 100%;
-            height: 150px;
-
-            img {
-                height: 100%;
-                width: 100%;
-                object-fit: contain;
-            }
+        p {
+            font-size: 1rem;
+            color: $secondary-black;
+            line-height: 1.65;
+            max-width: 600px;
         }
     }
 
-    .filters {
-        display: flex;
-        gap: 1rem;
-        .filter {
-            padding: 12px;
-            background-color: #E3E3E3;
-            border-radius: 8px;
-            cursor: pointer;
-            outline: none;
-            border: none;
-            transition: background-color 0.2s ease-in-out;
-
-            &:hover {
-                background-color: #D9D9D9;
-            }
-
-            &.active {
-                background-color: $dark-blue-colour;
-                color: #FCFCFC;
-            }
-        }
-    }
-
-    @include responsive(tablet) {
-        
-    }
+    &:hover &__info h3 { color: $terracota-colour; }
 
     @include responsive(phone) {
-        .project {
-            flex-direction: column;
-            &__logo {
-                display: none;
-            }
-        }
+        grid-template-columns: 1fr;
+        gap: 1rem;
+
+        &__logo { display: none; }
+        &::after { display: none; }
     }
 }
 
-
-.hide {
-    display: none !important;
-}
-
-
-
-
-// animation that expand and contract infinitely the triangular pseudo element on the bottom right corner of the .project element 
-@keyframes identifier {
-    0% {
-        border-style: solid;
-        border-width: 0 0 8px 8px;
-        border-color: transparent transparent lightgray transparent;
-    }
-    50% {
-        border-style: solid;
-        border-width: 0 0 32px 32px;
-        border-color: transparent transparent lightgray transparent;
-    }
-    100% {
-        width: 0;
-        height: 0;
-        border-style: solid;
-        border-width: 0 0 8px 8px;
-        border-color: transparent transparent lightgray transparent;
-    }
-}
-
-// animation that stop the expansion of the .project element when the mouse is not hovering it and expands the pseudo element fully when the mouse is hovering the .project it
-@keyframes expand {
-    0% {
-        width: 0;
-        height: 0;
-    }
-    100% {
-        width: 100%;
-        height: 100%;
-        border-width: 0 0 2000px 2000px;
-        border-color: whitesmoke;
-    }
-}
-
+.hide { display: none !important; }

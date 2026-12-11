@@ -1,31 +1,40 @@
 @import "../main.scss";
 
+.page-project .page-body {
+    padding-top: calc(#{$nav-height} + 1rem);
+    padding-bottom: $footer-height;
+    min-height: calc(100vh - #{$nav-height} - #{$footer-height});
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: $primary-font-family;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $secondary-black;
+    padding: 0.5rem 0;
+    margin-bottom: 1.5rem;
+    transition: color $ease, gap $ease;
+
+    &:hover {
+        color: $terracota-colour;
+        gap: 0.75rem;
+    }
+}
+
 #project {
-    padding-top: 80px;
     display: flex;
     flex-direction: column;
     gap: 32px;
-    padding-bottom: 180px;
-    min-height: calc(100vh - 120px - 64px - 80px - 128px);
-}
-
-.header__content {
-    display: initial !important;
-    align-self: self-start !important;
-    margin-top: 20px;
+    padding: 3rem 0 4rem;
 }
 
 .content {
     padding-right: 0;
-}
-
-.main-header {
-    justify-content: flex-start;  
-}
-
-.header__content {
-    margin-left: auto;
-    align-self: center;
 }
 
 p {

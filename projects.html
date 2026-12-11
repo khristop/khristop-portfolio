@@ -3,38 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is the personal portfolio of Kevin Garcia">
-    <meta name="robots">
-    <title>Projects Kevin Garcia</title>
+    <meta name="description" content="Kevin Garcia's project portfolio — UI/UX design and frontend development work.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Work — Kevin Garcia">
+    <meta property="og:description" content="Kevin Garcia's project portfolio — UI/UX design and frontend development work.">
+    <title>Work — Kevin Garcia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/work.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 </head>
-<body class="projects">
-    <nav class="diagonal-nav">
-        <div class="burger-menu">
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
-            <span class="burger-menu__line"></span>
+<body class="page-work">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
         </div>
-        <ul class="links">
-            <li><a class="dark-blue-bg" href="/">Home</a></li>
-            <li><a class="green-bg" href="/about.html">About me</a></li>
-            <li><a class="orange-bg" href="/projects.html">Work</a></li>
-            <li><a class="dark-blue-bg" href="/index.html#contact">Contact</a></li>
-        </ul>
     </nav>
 
-    <main class="container">
-        <header class="main-header" id="intro">
-            <img src="/img/logo.svg" loading="lazy" alt="Kevin Garcia Logo" class="logo" height="120">
-            <div class="header__content">
-            </div>
-        </header>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
 
-        <section id="projects" class="content">
-            <div class="filters">
+    <main class="page-body">
+        <section class="projects-section container" aria-labelledby="projects-heading">
+            <div class="projects-section__header reveal">
+                <h1 id="projects-heading">My Work</h1>
+                <p class="text-muted">A selection of design and development projects.</p>
+            </div>
+
+            <div class="filters" role="group" aria-label="Filter projects">
                 <button class="filter active" data-filter="all">All</button>
                 <button class="filter" data-filter="development">Front End</button>
                 <button class="filter" data-filter="design">Design</button>
@@ -42,107 +59,103 @@
             </div>
 
             <div class="project-list">
-                <a class="project" href="/projects/dailygo.html" data-type="design">
-                    <figure class="project__logo">
-                        <img src="/img/projects/dailygo/logo.svg" alt="DailyGo">
+                <a class="project reveal" href="/projects/dailygo.html" data-type="design">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/dailygo/logo.svg" alt="">
                     </figure>
                     <div class="project__info">
                         <span class="caption">UI/UX Designer</span>
                         <h3>DailyGo</h3>
-                        <p>DailyGo is a mobile application that encourages users to be more active in their everyday lives while incorporating gamified challenges.</p>
+                        <p>A mobile app that encourages users to stay active through gamified daily challenges.</p>
                     </div>
                 </a>
-                <a class="project" href="/projects/edspresso.html" data-type="design">
-                    <figure class="project__logo">
-                        <img src="/img/projects/edspresso/edspresso.svg" alt="Edspresso">
+                <a class="project reveal reveal-delay-1" href="/projects/edspresso.html" data-type="design">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/edspresso/edspresso.svg" alt="">
                     </figure>
                     <div class="project__info">
                         <span class="caption">Full Stack Designer</span>
                         <h3>Edspresso</h3>
-                        <p>Edspresso is a platform that offers a customizable web application with informative coffee brewing courses, coffee menu training, quizzes, and progress tracking for coffee shops to enhance their baristas' skills and knowledge.</p>
+                        <p>A customizable platform for coffee shops to train baristas with courses, quizzes, and progress tracking.</p>
                     </div>
                 </a>
-                <a class="project" href="/projects/bewear.html" data-type="design">
-                    <figure class="project__logo">
-                        <img src="/img/projects/bewear/logo.svg" alt="Bewear">
+                <a class="project reveal reveal-delay-2" href="/projects/bewear.html" data-type="design">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/bewear/logo.svg" alt="">
                     </figure>
                     <div class="project__info">
                         <span class="caption">UI/UX Designer</span>
                         <h3>BeWear</h3>
-                        <p>Bewear is a web application that suggests clothes based on the weather and your temperature sensitivity, which will calculate your sensitivity to hot and cold temperatures and show the best outfits for you.
-                        </p>
+                        <p>A web app that suggests outfit recommendations based on weather and personal temperature sensitivity.</p>
                     </div>
                 </a>
-                <a class="project" href="/projects/khristop-branding.html" data-type="other">
-                    <figure class="project__logo">
-                        <img src="/img/projects/branding/logo.svg" alt="Khristop" height="80">
+                <a class="project reveal" href="/projects/khristop-branding.html" data-type="other">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/branding/logo.svg" alt="">
                     </figure>
                     <div class="project__info">
-                        <span class="caption">UI/UX Designer</span>
+                        <span class="caption">Brand Designer</span>
                         <h3>Personal Branding</h3>
-                        <p>This is the process I followed for creating my personal brand.
-                        </p>
+                        <p>The process and rationale behind building my personal visual identity.</p>
                     </div>
                 </a>
-                <a class="project" href="/projects/boost-redesign.html" data-type="design">
-                    <figure class="project__logo">
-                        <img src="/img/projects/boost/logo.png" alt="Boost" height="80">
+                <a class="project reveal reveal-delay-1" href="/projects/boost-redesign.html" data-type="design">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/boost/logo.png" alt="">
                     </figure>
                     <div class="project__info">
                         <span class="caption">UI/UX Designer</span>
                         <h3>Redesign: Boost</h3>
-                        <p>In this project I redesigned the home and store pages of the mobile application Boost improving the redability and hierarchy.</p>
+                        <p>Redesigned the home and store pages of the Boost mobile app, improving readability and hierarchy.</p>
                     </div>
                 </a>
-                <a class="project" href="/projects/humble-bundle-redesign.html" data-type="design">
-                    <figure class="project__logo">
-                        <img src="/img/projects/humble-bundle/logo.svg" alt="Humble Bundle">
+                <a class="project reveal reveal-delay-2" href="/projects/humble-bundle-redesign.html" data-type="design">
+                    <figure class="project__logo" aria-hidden="true">
+                        <img src="/img/projects/humble-bundle/logo.svg" alt="">
                     </figure>
                     <div class="project__info">
                         <span class="caption">UI/UX Designer</span>
                         <h3>Redesign: Humble Bundle</h3>
-                        <p>In this project I redesigned the landing page and bundle store of the website Humble Bundle.</p>
+                        <p>Redesigned the landing page and bundle store of Humble Bundle for clearer navigation and conversion.</p>
                     </div>
                 </a>
             </div>
         </section>
     </main>
 
-    <footer class="footer footer__bg-white">
-        <div class="footer__content container">
-            <a href="https://www.linkedin.com/in/khristop" class="footer__link">
-                <i class="icon icon-linkedin"></i>
-            </a>
-            <a href="https://github.com/khristop" class="footer__link">
-                <i class="icon icon-github"></i>
-            </a>
-            <a class="footer__link" href="mailto:kevinchristogm@gmail.com">
-               <i class="icon icon-gmail"></i>
-            </a>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
         </div>
     </footer>
 
     <script src="/js/main.js"></script>
     <script>
-        // Create script for the filters buttons
         const filters = document.querySelectorAll('.filter');
-        const projectList = document.querySelector('.project-list');
+        const projects = document.querySelectorAll('.project');
 
-        filters.forEach(filter => {
-            filter.addEventListener('click', function() {
-                filters.forEach(filter => filter.classList.remove('active'));
+        filters.forEach(btn => {
+            btn.addEventListener('click', function () {
+                filters.forEach(f => f.classList.remove('active'));
                 this.classList.add('active');
 
-                const selectedFilter = this.getAttribute('data-filter');
-                projectList.querySelectorAll('.project').forEach(project => {
-                    const projectType = project.getAttribute('data-type');
-                    if ((selectedFilter === 'all') || (projectType === selectedFilter)) {
-                        project.classList.remove('hide');
-                        project.classList.add('show');
-                    } else {
-                        project.classList.remove('show');
-                        project.classList.add('hide');
-                    }
+                const selected = this.dataset.filter;
+                projects.forEach(project => {
+                    const match = selected === 'all' || project.dataset.type === selected;
+                    project.classList.toggle('hide', !match);
                 });
             });
         });

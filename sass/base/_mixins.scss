@@ -5,8 +5,8 @@
 }
 
 @mixin col($columns) {
-    flex: 0 0 (100% / 12) * $columns;
-    max-width: (100% / 12) * $columns;
+    flex: 0 0 calc(100% / 12 * #{$columns});
+    max-width: calc(100% / 12 * #{$columns});
 }
 
 @mixin responsive($breakpoint) {
