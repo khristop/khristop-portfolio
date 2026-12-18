@@ -15,6 +15,9 @@ img {
 a { color: inherit; }
 
 // ─── Container ───────────────────────────────────────────────
+// Owns the horizontal gutter. Elements that also use .container must set only
+// vertical spacing (padding-block), never the `padding: X 0` shorthand,
+// or the gutter disappears on small screens.
 .container {
     max-width: $container-max;
     margin: 0 auto;
