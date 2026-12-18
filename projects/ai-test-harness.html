@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8FKJXDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How Kevin Garcia built a Claude Code harness and a custom TypeScript MCP server that turned TestRail QA specifications into 110 verified Playwright tests.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - AI Test-Automation Harness">
+    <meta property="og:description" content="How Kevin Garcia built a Claude Code harness and a custom TypeScript MCP server that turned TestRail QA specifications into 110 verified Playwright tests.">
+    <title>Kevin Garcia - AI Test-Automation Harness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
+
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+            <header class="case-header reveal">
+                <span class="caption">Development · Certainty Software</span>
+                <h1 class="case-header__title">AI Test-Automation Harness</h1>
+                <p class="case-header__lead">I built an AI development harness in Claude Code, backed by a custom TypeScript MCP server for TestRail. It turns QA specifications into verified Playwright tests that follow the team's testing standards, and it has produced 110 tests so far.</p>
+                <dl class="case-meta">
+                    <div>
+                        <dt>Role</dt>
+                        <dd>Designed and built the harness</dd>
+                    </div>
+                    <div>
+                        <dt>Company</dt>
+                        <dd>Certainty Software</dd>
+                    </div>
+                    <div>
+                        <dt>Scope</dt>
+                        <dd>QA specs → verified Playwright tests</dd>
+                    </div>
+                    <div>
+                        <dt>Stack</dt>
+                        <dd>Claude Code, MCP, TypeScript, TestRail API, Playwright</dd>
+                    </div>
+                </dl>
+            </header>
+            <ul class="case-stats reveal">
+                <li><span class="case-stats__value">110</span><span class="case-stats__label">Playwright tests produced</span></li>
+                <li><span class="case-stats__value">2</span><span class="case-stats__label">TestRail actions exposed: collect cases, publish results</span></li>
+                <li><span class="case-stats__value">1</span><span class="case-stats__label">shared set of team testing standards applied to every test</span></li>
+            </ul>
+            <section class="case-section reveal">
+                <h2 class="sub-title">The challenge</h2>
+                <p>QA specified acceptance tests in TestRail, and engineers then translated each one into a Playwright test by hand. That was slow, and the results varied from engineer to engineer.</p>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">The pipeline</h2>
+                <p>The harness automates the path from a QA specification to a verified test, so engineers spend their time reviewing tests instead of transcribing them.</p>
+                <ol class="stepper" aria-label="Test automation pipeline">
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">QA writes the spec</h3>
+                        <p class="stepper__desc">QA engineers specify acceptance test cases in TestRail.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Collect</h3>
+                        <p class="stepper__desc">The MCP server pulls the test cases from the TestRail API into Claude Code.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Generate</h3>
+                        <p class="stepper__desc">Claude Code writes a Playwright test that follows the team's testing standards.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Verify</h3>
+                        <p class="stepper__desc">The test runs against the application and is fixed until it passes.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Publish</h3>
+                        <p class="stepper__desc">The run result goes back to TestRail through the same MCP server.</p>
+                    </li>
+                    <li class="stepper__item stepper__item--final">
+                        <h3 class="stepper__title">Review</h3>
+                        <p class="stepper__desc">An engineer reviews the verified test before it joins the suite.</p>
+                    </li>
+                </ol>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">A deliberately narrow MCP server</h2>
+                <p>The MCP server connects the TestRail API to Claude with a limited scope: it can collect test cases and publish test results, and nothing else. The agent can't edit or delete QA's specifications, and a small tool list keeps the model's choices predictable.</p>
+                <p>The sample below is a simplified, illustrative version of that idea, not the production code.</p>
+                <figure class="code-sample">
+                    <pre><code>import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
+import { StdioServerTransport } from &quot;@modelcontextprotocol/sdk/server/stdio.js&quot;;
+import { z } from &quot;zod&quot;;
+
+const server = new McpServer({ name: &quot;testrail&quot;, version: &quot;1.0.0&quot; });
+
+// Minimal TestRail API client. URL and credentials come from environment variables.
+const testrail = (path: string, init: RequestInit = {}) =&gt;
+  fetch(`${process.env.TESTRAIL_URL}/index.php?/api/v2/${path}`, {
+    ...init,
+    headers: {
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      Authorization: `Basic ${btoa(`${process.env.TESTRAIL_USER}:${process.env.TESTRAIL_KEY}`)}`,
+    },
+  }).then((res) =&gt; res.json());
+
+// Read-only: collect a test case (title, steps, expected results).
+server.registerTool(
+  &quot;get_test_case&quot;,
+  {
+    description: &quot;Read one TestRail test case with its steps and expected results.&quot;,
+    inputSchema: { caseId: z.number().int() },
+  },
+  async ({ caseId }) =&gt; ({
+    content: [{ type: &quot;text&quot;, text: JSON.stringify(await testrail(`get_case/${caseId}`)) }],
+  }),
+);
+
+// Write, but only results: publish a Playwright run back to TestRail.
+server.registerTool(
+  &quot;publish_result&quot;,
+  {
+    description: &quot;Publish a Playwright result for a test case in a TestRail run.&quot;,
+    inputSchema: {
+      runId: z.number().int(),
+      caseId: z.number().int(),
+      passed: z.boolean(),
+      comment: z.string(),
+    },
+  },
+  async ({ runId, caseId, passed, comment }) =&gt; {
+    await testrail(`add_result_for_case/${runId}/${caseId}`, {
+      method: &quot;POST&quot;,
+      body: JSON.stringify({ status_id: passed ? 1 : 5, comment }),
+    });
+    return { content: [{ type: &quot;text&quot;, text: &quot;Result published.&quot; }] };
+  },
+);
+
+await server.connect(new StdioServerTransport());</code></pre>
+                    <figcaption>Illustrative TypeScript: two scoped tools built with the MCP TypeScript SDK.</figcaption>
+                </figure>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">Results</h2>
+                <ul class="list">
+                    <li>Produced 110 Playwright acceptance tests from QA specifications in TestRail.</li>
+                    <li>Every generated test follows the same team testing standards, so the suite reads as if one engineer wrote it.</li>
+                    <li>Results flow back to TestRail automatically, closing the loop between QA and engineering.</li>
+                </ul>
+            </section>
+            <p class="case-note reveal">Simplified for confidentiality. The code sample is illustrative and no proprietary code is shown.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
