@@ -5,8 +5,12 @@
 // The source HTML stays plain text; only the copy in _site/ is highlighted.
 //
 //   node scripts/build-site.mjs           full build
-//   node scripts/build-site.mjs --watch   full build, then update _site/ on every file change
-import { watch } from 'node:fs';
+//   node scripts/build-site.mjs --serve   full build, then serve _site/ at http://localhost:8080
+//   node scripts/build-site.mjs --watch   full build, serve, and update + reload on every file change
+//
+// The server resolves URLs like GitHub Pages: /about serves about.html, so links can omit ".html".
+import { createReadStream, watch } from 'node:fs';
+import { createServer } from 'node:http';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +103,69 @@ async function syncFile(relativePath) {
   console.log(`updated  ${relativePath}`);
 }
 
+// ─── Local server ─────────────────────────────────────────────
+const PORT = Number(process.env.PORT) || 8080;
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.mp4': 'video/mp4',
+};
+const reloadClients = new Set();
+const RELOAD_SNIPPET = "<script>new EventSource('/__reload').onmessage = () => location.reload();</script>";
+
+// Same lookup order as GitHub Pages: exact file, then "<path>.html", then "<path>/index.html".
+// So /projects serves projects.html even though a projects/ folder exists, and /projects/ is a 404.
+async function resolveRequest(pathname) {
+  const target = path.join(out, path.normalize(decodeURIComponent(pathname)));
+  if (!target.startsWith(out)) return null;
+  const candidates = pathname.endsWith('/')
+    ? [path.join(target, 'index.html')]
+    : [target, `${target}.html`, path.join(target, 'index.html')];
+  for (const file of candidates) {
+    if ((await stat(file).catch(() => null))?.isFile()) return file;
+  }
+  return null;
+}
+
+function serve({ liveReload }) {
+  createServer(async (req, res) => {
+    const { pathname } = new URL(req.url, 'http://localhost');
+
+    if (liveReload && pathname === '/__reload') {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+      res.write(': connected\n\n');
+      reloadClients.add(res);
+      req.on('close', () => reloadClients.delete(res));
+      return;
+    }
+
+    const file = await resolveRequest(pathname);
+    if (!file) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(`404: ${pathname} not found`);
+      return;
+    }
+
+    const type = CONTENT_TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream';
+    res.setHeader('Cache-Control', 'no-store');
+    if (liveReload && type.startsWith('text/html')) {
+      const html = await readFile(file, 'utf8');
+      res.writeHead(200, { 'Content-Type': type });
+      res.end(html.replace('</body>', `${RELOAD_SNIPPET}</body>`));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': type });
+    createReadStream(file).pipe(res);
+  }).listen(PORT, () => {
+    console.log(`serving _site at http://localhost:${PORT}${liveReload ? ' with live reload' : ''}`);
+  });
+}
+
+const notifyReload = () => {
+  for (const client of reloadClients) client.write('data: reload\n\n');
+};
+
 function watchSources() {
   const pending = new Set();
   let timer;
@@ -112,10 +179,13 @@ function watchSources() {
       for (const file of files) {
         await syncFile(file).catch((error) => console.error(`failed   ${file}: ${error.message}`));
       }
+      notifyReload();
     }, 150);
   });
   console.log('watching for changes… (Ctrl+C to stop)');
 }
 
 await build();
-if (process.argv.includes('--watch')) watchSources();
+const watchMode = process.argv.includes('--watch');
+if (watchMode) watchSources();
+if (watchMode || process.argv.includes('--serve')) serve({ liveReload: watchMode });

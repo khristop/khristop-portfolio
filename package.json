@@ -9,7 +9,7 @@
     "build:css": "sass sass/pages/home.scss:styles/home.css sass/pages/about.scss:styles/about.css sass/pages/work.scss:styles/work.css sass/pages/project.scss:styles/project.css --no-source-map",
     "build": "npm run build:css && node scripts/build-site.mjs",
     "dev": "npm run build:css && (npm run sass & node scripts/build-site.mjs --watch)",
-    "preview": "npm run build && npx --yes http-server _site -p 8080 -c-1"
+    "preview": "npm run build:css && node scripts/build-site.mjs --serve"
   },
   "author": "khristop",
   "license": "ISC",
