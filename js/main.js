@@ -2,21 +2,25 @@
   'use strict';
 
   // Scroll-aware navbar
+  // Desktop: the home page fades the bar in on scroll; other pages keep it solid.
+  // Phones and tablets: every page fades the bar in once the content scrolls under it.
   const nav = document.getElementById('site-nav');
   if (nav) {
     const isHome = document.body.classList.contains('page-home');
-    if (isHome) {
-      const snapContainer = document.getElementById('page-snap');
-      const scrollSource = snapContainer || window;
-      const onScroll = () => {
-        const pos = snapContainer ? snapContainer.scrollTop : window.scrollY;
-        nav.classList.toggle('scrolled', pos > 20);
-      };
-      scrollSource.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    } else {
-      nav.classList.add('scrolled');
-    }
+    // On desktop the home page scrolls inside #page-snap; on small screens the window scrolls.
+    const snapContainer = document.getElementById('page-snap');
+    const smallScreen = window.matchMedia('(max-width: 900px)');
+
+    const updateNav = () => {
+      const pos = Math.max(window.scrollY, snapContainer ? snapContainer.scrollTop : 0);
+      const alwaysSolid = !isHome && !smallScreen.matches;
+      nav.classList.toggle('scrolled', alwaysSolid || pos > 20);
+    };
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    if (snapContainer) snapContainer.addEventListener('scroll', updateNav, { passive: true });
+    smallScreen.addEventListener('change', updateNav);
+    updateNav();
   }
 
   // Mobile nav toggle

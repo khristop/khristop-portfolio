@@ -124,6 +124,29 @@ p, .body-1 {
         box-shadow: 0 1px 0 $gray-200;
     }
 
+    // Phones and tablets: a translucent bar that fades into the content below it
+    @include responsive(tablet) {
+        &::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 1.5rem;
+            background: linear-gradient(to bottom, rgba($off-white, 0.85), rgba($off-white, 0));
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity $ease-slow;
+        }
+
+        &.scrolled {
+            background-color: rgba($off-white, 0.85);
+            box-shadow: none;
+
+            &::after { opacity: 1; }
+        }
+    }
+
     &__inner {
         display: flex;
         align-items: center;
