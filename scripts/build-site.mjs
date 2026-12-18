@@ -3,7 +3,11 @@
 //   2. syntax-highlights every <pre><code class="language-xxx"> block with Shiki,
 //      using VS Code's Dark Modern colours, so code looks the same as in the editor.
 // The source HTML stays plain text; only the copy in _site/ is highlighted.
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+//
+//   node scripts/build-site.mjs           full build
+//   node scripts/build-site.mjs --watch   full build, then update _site/ on every file change
+import { watch } from 'node:fs';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeToHtml } from 'shiki';
@@ -31,6 +35,8 @@ const decodeEntities = (text) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
     .replace(/&amp;/g, '&');
+
+const isPublished = (relativePath) => !EXCLUDE.has(relativePath.split(path.sep)[0]);
 
 async function copyPublicFiles() {
   await rm(out, { recursive: true, force: true });
@@ -67,11 +73,49 @@ async function highlight(file) {
   return blocks.length;
 }
 
-await copyPublicFiles();
-let total = 0;
-for await (const file of htmlFiles(out)) {
-  const count = await highlight(file);
-  if (count) console.log(`highlighted ${count} block(s) in ${path.relative(out, file)}`);
-  total += count;
+async function build() {
+  await copyPublicFiles();
+  let total = 0;
+  for await (const file of htmlFiles(out)) {
+    const count = await highlight(file);
+    if (count) console.log(`highlighted ${count} block(s) in ${path.relative(out, file)}`);
+    total += count;
+  }
+  console.log(`_site ready (${total} code block(s) highlighted)`);
 }
-console.log(`_site ready (${total} code block(s) highlighted)`);
+
+// Copy (or delete) one changed file in _site/, highlighting it if it is HTML.
+async function syncFile(relativePath) {
+  const source = path.join(root, relativePath);
+  const target = path.join(out, relativePath);
+  const info = await stat(source).catch(() => null);
+  if (!info) {
+    await rm(target, { recursive: true, force: true });
+    console.log(`removed  ${relativePath}`);
+    return;
+  }
+  await cp(source, target, { recursive: true });
+  if (info.isFile() && relativePath.endsWith('.html')) await highlight(target);
+  console.log(`updated  ${relativePath}`);
+}
+
+function watchSources() {
+  const pending = new Set();
+  let timer;
+  watch(root, { recursive: true }, (_event, filename) => {
+    if (!filename || !isPublished(filename) || path.basename(filename) === '.DS_Store') return;
+    pending.add(filename);
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const files = [...pending];
+      pending.clear();
+      for (const file of files) {
+        await syncFile(file).catch((error) => console.error(`failed   ${file}: ${error.message}`));
+      }
+    }, 150);
+  });
+  console.log('watching for changes… (Ctrl+C to stop)');
+}
+
+await build();
+if (process.argv.includes('--watch')) watchSources();
