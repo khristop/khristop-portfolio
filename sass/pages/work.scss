@@ -138,9 +138,11 @@
     @include responsive(phone) {
         grid-template-columns: 1fr;
         gap: 1rem;
+        padding: 1.5rem 0.75rem;
 
         &__logo { display: none; }
         &::after { display: none; }
+        &__info h3 { font-size: 1.5rem; }
     }
 }
 

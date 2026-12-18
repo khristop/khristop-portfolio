@@ -68,6 +68,7 @@ p, .body-1 {
 .caption {
     font-family: $primary-font-family;
     font-size: 0.75rem;
+    line-height: 1.5;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $sage-dark;
@@ -93,6 +94,7 @@ p, .body-1 {
 }
 
 @include responsive(phone) {
+    p, .body-1 { font-size: 1.125rem; }
     h1, .heading-1 { font-size: clamp(2.5rem, 8vw, 4rem); }
     h2, .heading-2 { font-size: clamp(2rem, 6vw, 3rem); }
     h3, .heading-3 { font-size: 1.75rem; }

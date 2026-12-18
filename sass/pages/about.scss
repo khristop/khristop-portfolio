@@ -10,6 +10,8 @@
     padding-block: 5rem 3.5rem;
     border-bottom: 1px solid $gray-200;
 
+    @include responsive(phone) { padding-block: 2.5rem; }
+
     &__inner {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -47,6 +49,8 @@
         margin-bottom: 1.25rem;
         font-size: 1.25rem;
         color: $tundora-colour;
+
+        @include responsive(phone) { font-size: 1.125rem; }
     }
 
     &__cta {
@@ -265,5 +269,15 @@
         font-size: 0.9375rem;
         line-height: 1.5;
         color: $secondary-black;
+    }
+}
+
+// ─── Phone spacing ────────────────────────────────────────────
+@include responsive(phone) {
+    .skills-section,
+    .hobbies-section,
+    .experience-section,
+    .credentials-section {
+        padding-block: 3rem;
     }
 }
