@@ -23,6 +23,16 @@
     updateNav();
   }
 
+  // Expose the fixed footer's real height (it grows when its content wraps on phones)
+  // so pages can keep their last content clear of it.
+  const footer = document.querySelector('.site-footer');
+  if (footer) {
+    const setFooterHeight = () =>
+      document.documentElement.style.setProperty('--footer-height', `${footer.offsetHeight}px`);
+    setFooterHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(setFooterHeight).observe(footer);
+  }
+
   // Mobile nav toggle
   const burger = document.getElementById('burger');
   const mobileNav = document.getElementById('mobile-nav');

@@ -22,6 +22,8 @@ body.page-home {
         scroll-snap-type: none;
         overflow-y: auto;
         height: auto;
+        // The fixed footer overlaps the page here; reserve its measured height (set in main.js)
+        padding-bottom: var(--footer-height, 7rem);
     }
 }
 
