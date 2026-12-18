@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8FKJXDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A technical article by Kevin Garcia: building a Redux-style store with Angular Signals for a deeply nested editor, with normalized state, pure reducers, composition and computed selectors.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - Redux-Style State with Angular Signals">
+    <meta property="og:description" content="A technical article by Kevin Garcia: building a Redux-style store with Angular Signals for a deeply nested editor, with normalized state, pure reducers, composition and computed selectors.">
+    <title>Kevin Garcia - Redux-Style State with Angular Signals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
+
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+            <header class="case-header reveal">
+                <span class="caption">Development · Technical article</span>
+                <h1 class="case-header__title">Redux-Style State with Angular Signals</h1>
+                <p class="case-header__lead">How to keep a deeply nested editor predictable with a small Redux-style store built on Angular Signals: one state signal, normalized entities, pure reducers that compose into a single update, and computed selectors. No NgRx required.</p>
+                <dl class="case-meta">
+                    <div>
+                        <dt>Type</dt>
+                        <dd>Technical article with an illustrative example</dd>
+                    </div>
+                    <div>
+                        <dt>Pattern</dt>
+                        <dd>Redux (single store, pure reducers, selectors)</dd>
+                    </div>
+                    <div>
+                        <dt>Example domain</dt>
+                        <dd>A form builder: sections, questions, answers, options</dd>
+                    </div>
+                    <div>
+                        <dt>Stack</dt>
+                        <dd>Angular 18+, Signals, RxJS, normalizr, TypeScript</dd>
+                    </div>
+                </dl>
+            </header>
+            <ul class="case-stats reveal" aria-label="The store at a glance">
+                <li><span class="case-stats__value">1</span><span class="case-stats__label">writable state signal</span></li>
+                <li><span class="case-stats__value">6</span><span class="case-stats__label">normalized entity collections</span></li>
+                <li><span class="case-stats__value">4</span><span class="case-stats__label">generic reducer factories</span></li>
+                <li><span class="case-stats__value">1</span><span class="case-stats__label">state update per user action</span></li>
+            </ul>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">The problem</h2>
+                <p>Picture a form builder. A form has sections, each section has questions, each question has answers, and each answer has options. Authors drag things around, add and remove items at every level, and expect totals such as a maximum score to update instantly.</p>
+                <p>Two rules make it harder. A section can define <strong>shared answers</strong> that must appear in every question of that section, so one click changes many questions at once. And some values are <strong>derived</strong>: question counts and scores depend on everything below them.</p>
+                <p>Editing a nested tree in place breaks down quickly. Changes deep in the tree don't reach <code>OnPush</code> components, the same data gets copied into several places, and a multi-step edit can leave the screen in a half-updated state. The Redux rules solve exactly this: one source of truth, changes only through pure functions, and views that read derived values.</p>
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">The architecture at a glance</h2>
+                <p>The store is a single injectable service, provided by the editor component. It holds one private writable signal and exposes two things: <strong>actions</strong> (methods that describe an intent) and <strong>selectors</strong> (read-only <code>computed()</code> signals). Everything in between is plain functions.</p>
+                <p class="diagram__hint" aria-hidden="true">Scroll sideways to see the full diagram →</p>
+                <figure class="diagram">
+                    <svg viewBox="0 0 960 330" role="img" aria-labelledby="flow-title flow-desc" font-family="Asap, sans-serif">
+                        <title id="flow-title">One-way data flow of the signal store</title>
+                        <desc id="flow-desc">A component calls a store action. The action builds a list of reducers. The reducers are composed and applied in one update to the state signal. Computed selectors derive values from the state, and the components read those selectors, which closes the loop.</desc>
+                        <defs>
+                            <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" fill="#e07a5f"/>
+                            </marker>
+                        </defs>
+                        <text x="480" y="30" text-anchor="middle" font-family="Aldrich, sans-serif" font-size="15" letter-spacing="2" fill="#6b6b6b">ONE-WAY DATA FLOW · ONE UPDATE PER ACTION</text>
+
+                        <rect x="20" y="60" width="160" height="120" rx="14" fill="#f7f7f7" stroke="#b0b0b0" stroke-width="2"/>
+                        <text x="100" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#3d405b">Component</text>
+                        <text x="100" y="134" text-anchor="middle" font-size="14" fill="#454545">calls an action</text>
+
+                        <rect x="210" y="60" width="160" height="120" rx="14" fill="#f4f1de" stroke="#f2cc8f" stroke-width="2"/>
+                        <text x="290" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#3d405b">Action</text>
+                        <text x="290" y="134" text-anchor="middle" font-size="14" fill="#454545">builds reducers</text>
+
+                        <rect x="400" y="60" width="160" height="120" rx="14" fill="#f4f1de" stroke="#f2cc8f" stroke-width="2"/>
+                        <text x="480" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#3d405b">compose()</text>
+                        <text x="480" y="134" text-anchor="middle" font-size="14" fill="#454545">pure reducers</text>
+
+                        <rect x="590" y="60" width="160" height="120" rx="14" fill="#3d405b"/>
+                        <text x="670" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#f4f1de">state signal</text>
+                        <text x="670" y="134" text-anchor="middle" font-size="14" fill="#ffffff">state.update()</text>
+
+                        <rect x="780" y="60" width="160" height="120" rx="14" fill="#81b29a"/>
+                        <text x="860" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#3d405b">Selectors</text>
+                        <text x="860" y="134" text-anchor="middle" font-size="14" fill="#3d405b">computed() + derived</text>
+
+                        <line x1="182" y1="120" x2="206" y2="120" stroke="#e07a5f" stroke-width="3" marker-end="url(#flow-arrow)"/>
+                        <line x1="372" y1="120" x2="396" y2="120" stroke="#e07a5f" stroke-width="3" marker-end="url(#flow-arrow)"/>
+                        <line x1="562" y1="120" x2="586" y2="120" stroke="#e07a5f" stroke-width="3" marker-end="url(#flow-arrow)"/>
+                        <line x1="752" y1="120" x2="776" y2="120" stroke="#e07a5f" stroke-width="3" marker-end="url(#flow-arrow)"/>
+
+                        <path d="M860 182 L860 250 Q860 266 844 266 L116 266 Q100 266 100 250 L100 186" fill="none" stroke="#619f81" stroke-width="3" marker-end="url(#flow-arrow)"/>
+                        <rect x="330" y="250" width="300" height="34" rx="17" fill="#ffffff" stroke="#619f81" stroke-width="2"/>
+                        <text x="480" y="273" text-anchor="middle" font-size="15" fill="#3d405b">components re-render from signals</text>
+
+                        <text x="480" y="318" text-anchor="middle" font-size="14" fill="#6b6b6b">RxJS stays at the edges: loading, saving and polling write into the state signal the same way.</text>
+                    </svg>
+                    <figcaption>Every change follows the same path. Components never write to the state; they call an action, and the store applies all of that action's reducers in a single signal update.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">1. The state</h2>
+                <p>The whole editor lives in one immutable object. The document is stored in <strong>normalized</strong> form: one lookup table per entity type, keyed by id, with parents holding arrays of child ids. Next to it sit the UI flags the screens need: loading, saving, error and a dirty flag for the "unsaved changes" warning.</p>
+                <p>The state holds only what the user edits. Totals such as scores, and flags that can be worked out from the data, are not stored; they are selectors (see section 4).</p>
+                <figure class="code-sample">
+                    <pre><code>// form-builder.state.ts
+export type EntityMap&lt;T&gt; = Record&lt;number, T&gt;;
+
+// A normalized entity keeps its children as id arrays instead of nested objects.
+export type Normalized&lt;T, K extends keyof T&gt; = Omit&lt;T, K&gt; &amp; { [P in K]: number[] };
+
+export interface FormEntities {
+  forms: EntityMap&lt;Normalized&lt;Form, &#x27;sections&#x27;&gt;&gt;;
+  sections: EntityMap&lt;Normalized&lt;Section, &#x27;questions&#x27; | &#x27;sharedAnswers&#x27;&gt;&gt;;
+  questions: EntityMap&lt;Normalized&lt;Question, &#x27;answers&#x27;&gt;&gt;;
+  answers: EntityMap&lt;Normalized&lt;Answer, &#x27;options&#x27;&gt;&gt;;
+  sharedAnswers: EntityMap&lt;Normalized&lt;Answer, &#x27;options&#x27;&gt;&gt;;
+  options: EntityMap&lt;Option&gt;;
+}
+
+export type SectionEntity = FormEntities[&#x27;sections&#x27;][number];
+export type QuestionEntity = FormEntities[&#x27;questions&#x27;][number];
+export type AnswerEntity = FormEntities[&#x27;answers&#x27;][number];
+export type OptionEntity = FormEntities[&#x27;options&#x27;][number];
+
+// Only what the user edits is stored. Totals and flags that can be derived are selectors.
+export interface FormBuilderState {
+  form: { result: number; entities: FormEntities };
+  lookups: { templates: LabelValue[]; answerKinds: LabelValue[] };
+  isLoading: boolean;
+  saving: boolean;
+  isDirty: boolean;                                    // drives the &quot;unsaved changes&quot; guard
+  error: unknown;
+}
+
+const emptyEntities = (): FormEntities =&gt;
+  ({ forms: {}, sections: {}, questions: {}, answers: {}, sharedAnswers: {}, options: {} });
+
+export const initialState: FormBuilderState = {
+  form: { result: 0, entities: emptyEntities() },
+  lookups: { templates: [], answerKinds: [] },
+  isLoading: false,
+  saving: false,
+  isDirty: false,
+  error: null,
+};</code></pre>
+                    <figcaption>Illustrative TypeScript: the state shape and its initial value.</figcaption>
+                </figure>
+
+                <h3>Why normalize?</h3>
+                <p>Normalizing turns a deep tree into flat tables. Any item can be found by id in constant time, nothing is duplicated, and an update only copies the one table it touches instead of every ancestor. <a href="https://github.com/paularmstrong/normalizr" target="_blank" rel="noopener noreferrer">normalizr</a> does the conversion in both directions from a small schema, so the API can keep sending and receiving the nested shape.</p>
+                <figure class="code-sample">
+                    <pre><code>// form.schema.ts
+import { denormalize, normalize, schema } from &#x27;normalizr&#x27;;
+
+const option   = new schema.Entity(&#x27;options&#x27;);
+const answer   = new schema.Entity(&#x27;answers&#x27;, { options: [option] });
+const shared   = new schema.Entity(&#x27;sharedAnswers&#x27;, { options: [option] });
+const question = new schema.Entity(&#x27;questions&#x27;, { answers: [answer] });
+const section  = new schema.Entity(&#x27;sections&#x27;, { questions: [question], sharedAnswers: [shared] });
+const form     = new schema.Entity(&#x27;forms&#x27;, { sections: [section] });
+
+// API tree -&gt; flat lookup tables (on load)
+export const toNormalized = (tree: Form) =&gt; normalize(tree, form);
+
+// Flat lookup tables -&gt; tree (for the save payload and the preview)
+export const toTree = (n: FormBuilderState[&#x27;form&#x27;]): Form =&gt;
+  denormalize(n.result, form, n.entities);
+
+// Before:  form.sections[2].questions[5].answers[1].options[0].label = &#x27;Yes&#x27;
+// After:   entities.options[812].label = &#x27;Yes&#x27;</code></pre>
+                    <figcaption>Illustrative TypeScript: a normalizr schema that converts between the API tree and flat tables.</figcaption>
+                </figure>
+
+                <h3>Creating entities with a factory</h3>
+                <p>Every new item goes through one small <strong>entity factory</strong> before it reaches a reducer. The factory fills in defaults, so a draft only needs what the user typed, and it gives each item a temporary negative id. New items don't have a server id yet; negative ids can never clash with real ones, and the save payload tells the server which records are new.</p>
+                <p>Keeping creation in one place also keeps the rules in one place: child arrays always exist, so reducers can spread them safely; defaults are cloned, so two entities never share the same array; and copying an existing item always produces a new id.</p>
+                <figure class="code-sample">
+                    <pre><code>// entity.factory.ts
+type Creatable = Exclude&lt;keyof FormEntities, &#x27;forms&#x27;&gt;;
+type EntityOf&lt;C extends keyof FormEntities&gt; = FormEntities[C][number];
+
+// New entities get a temporary negative id until the server assigns a real one.
+let nextTempId = -1;
+const tempId = () =&gt; nextTempId--;
+
+// One place that knows what a valid, empty entity looks like.
+const DEFAULTS: { [C in Creatable]: Omit&lt;EntityOf&lt;C&gt;, &#x27;id&#x27;&gt; } = {
+  sections:      { title: &#x27;Untitled section&#x27;, weight: 1, questions: [], sharedAnswers: [] },
+  questions:     { text: &#x27;&#x27;, required: false, scored: true, answers: [] },
+  answers:       { kind: &#x27;text&#x27;, label: &#x27;&#x27;, isIdentifier: false, sharedFrom: null, options: [] },
+  sharedAnswers: { kind: &#x27;text&#x27;, label: &#x27;&#x27;, isIdentifier: false, options: [] },
+  options:       { label: &#x27;&#x27;, score: 0 },
+};
+
+export function createEntity&lt;C extends Creatable&gt;(
+  collection: C,
+  draft: Partial&lt;EntityOf&lt;C&gt;&gt; = {},
+): EntityOf&lt;C&gt; {
+  return {
+    ...structuredClone(DEFAULTS[collection]),   // fresh arrays: never shared between entities
+    ...draft,                                   // what the user typed
+    id: tempId(),                               // always a new id, even when copying another entity
+  } as EntityOf&lt;C&gt;;
+}
+
+// Named helpers keep the store actions readable and add per-type rules.
+export const createQuestion = (draft?: Partial&lt;Question&gt;) =&gt; createEntity(&#x27;questions&#x27;, draft);
+export const createAnswer = (draft?: Partial&lt;Answer&gt;) =&gt; createEntity(&#x27;answers&#x27;, draft);
+export const createSharedAnswer = (draft?: Partial&lt;Answer&gt;) =&gt; createEntity(&#x27;sharedAnswers&#x27;, draft);
+export const createOption = (draft?: Partial&lt;Option&gt;) =&gt; createEntity(&#x27;options&#x27;, draft);
+
+// A new section starts empty, even when it is created from a copied draft.
+export const createSection = (draft?: Partial&lt;Section&gt;) =&gt;
+  createEntity(&#x27;sections&#x27;, { ...draft, questions: [], sharedAnswers: [] });</code></pre>
+                    <figcaption>Illustrative TypeScript: one generic factory for every entity type, plus named helpers with per-type rules.</figcaption>
+                </figure>
+
+                <p>If your API uses a different id field for each type, keep a small map from collection to id field and use it both in the factory and in the normalizr schema's <code>idAttribute</code>.</p>
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">2. Reducers</h2>
+                <p>A reducer here is any function with the signature <code>(state) =&gt; state</code>. It never mutates its input; it returns a new object that shares every unchanged branch with the old one.</p>
+                <p>Instead of writing a reducer per action, four generic <strong>reducer factories</strong> cover every entity type: add one, add many, update and remove. Each takes a collection name and returns a ready-to-run reducer. They also set <code>isDirty</code>, so no action can forget to.</p>
+                <figure class="code-sample">
+                    <pre><code>// entity.reducers.ts
+export type Reducer = (state: FormBuilderState) =&gt; FormBuilderState;
+type Collection = keyof FormEntities;
+
+// Copy only the path that changes: state -&gt; form -&gt; entities -&gt; one collection.
+const setCollection = (
+  state: FormBuilderState, collection: Collection, next: EntityMap&lt;unknown&gt;,
+): FormBuilderState =&gt; ({
+  ...state,
+  form: { ...state.form, entities: { ...state.form.entities, [collection]: next } },
+  isDirty: true,
+});
+
+export const addEntity = &lt;T&gt;(collection: Collection, id: number, item: T): Reducer =&gt;
+  state =&gt; setCollection(state, collection, { ...state.form.entities[collection], [id]: item });
+
+export const addEntities = &lt;T extends { id: number }&gt;(collection: Collection, items: T[]): Reducer =&gt;
+  state =&gt; setCollection(state, collection, {
+    ...state.form.entities[collection],
+    ...Object.fromEntries(items.map(item =&gt; [item.id, item])),
+  });
+
+export const updateEntity = &lt;T&gt;(collection: Collection, id: number, patch: Partial&lt;T&gt;): Reducer =&gt;
+  state =&gt; setCollection(state, collection, {
+    ...state.form.entities[collection],
+    [id]: { ...state.form.entities[collection][id], ...patch },
+  });
+
+export const removeEntity = (collection: Collection, id: number): Reducer =&gt;
+  state =&gt; {
+    const { [id]: _removed, ...rest } = state.form.entities[collection];
+    return setCollection(state, collection, rest);
+  };</code></pre>
+                    <figcaption>Illustrative TypeScript: generic reducer factories for any entity collection.</figcaption>
+                </figure>
+
+                <h3>Keep reducers pure</h3>
+                <p>A reducer must give the same result every time it runs on the same state. So it never calls the entity factory (which hands out new ids), a service or an API, and it never assigns to an object it received. Entities are created <em>before</em> the reducers are composed, and the reducers only place them. That is what makes them safe to replay and trivial to test.</p>
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">3. Composition</h2>
+                <p>Most user actions touch several tables. Adding a question creates the question, copies in the section's shared answers with their options, and links the question to its section. Composition chains those reducers into one function, so the signal is updated exactly once with the final result.</p>
+                <figure class="code-sample">
+                    <pre><code>// form-builder.store.ts
+const compose = (...reducers: Reducer[]): Reducer =&gt;
+  state =&gt; reducers.reduce((next, reducer) =&gt; reducer(next), state);
+
+@Injectable()   // provided by the editor component, not &#x27;root&#x27; (see &quot;Scope and structure&quot;)
+export class FormBuilderStore {
+  private readonly state = signal&lt;FormBuilderState&gt;(initialState);
+
+  // One action = one state.update(): one notification, never a half-applied state.
+  private commit(reducers: Reducer[]): void {
+    this.state.update(compose(...reducers));
+  }
+
+  addQuestion(draft: Partial&lt;Question&gt;, sectionId: number): void {
+    const { sections, sharedAnswers, options } = this.entities();
+    const section = sections[sectionId];
+
+    // Create every entity BEFORE composing, so the reducers below stay pure.
+    const copies = this.copyAnswers(section.sharedAnswers.map(id =&gt; sharedAnswers[id]), options);
+    const question = createQuestion({ ...draft, answers: copies.answers.map(a =&gt; a.id) });
+
+    this.commit([
+      addEntities(&#x27;options&#x27;, copies.options),
+      addEntities(&#x27;answers&#x27;, copies.answers),
+      addEntity(&#x27;questions&#x27;, question.id, question),
+      updateEntity(&#x27;sections&#x27;, sectionId, { questions: [...section.questions, question.id] }),
+    ]);
+  }
+
+  removeQuestion(questionId: number, sectionId: number): void {
+    const section = this.sections()[sectionId];
+
+    this.commit([
+      removeEntity(&#x27;questions&#x27;, questionId),
+      updateEntity(&#x27;sections&#x27;, sectionId, {
+        questions: section.questions.filter(id =&gt; id !== questionId),
+      }),
+    ]);
+  }
+}</code></pre>
+                    <figcaption>Illustrative TypeScript: actions create entities first, then commit() applies all their reducers in one signal update.</figcaption>
+                </figure>
+
+                <h3>Build methods and actions</h3>
+                <p>Bigger actions reuse smaller ones by collecting their reducers. Instead of a boolean flag that decides whether a method commits, the store has two kinds of methods: <strong>build methods</strong> that create entities and return reducers, and <strong>actions</strong> that commit them. Adding a shared answer to a section builds the changes for every question and commits them as one update.</p>
+                <figure class="code-sample">
+                    <pre><code>// &quot;Build&quot; methods create entities and return reducers. Actions commit them.
+// No boolean flag decides whether a method commits or not.
+private buildAddAnswers(questionId: number, answers: AnswerEntity[], options: OptionEntity[]): Reducer[] {
+  const question = this.questions()[questionId];
+  return [
+    addEntities(&#x27;options&#x27;, options),
+    addEntities(&#x27;answers&#x27;, answers),
+    updateEntity(&#x27;questions&#x27;, questionId, { answers: [...question.answers, ...answers.map(a =&gt; a.id)] }),
+  ];
+}
+
+// Copies answers into a question: every copy and every option gets a new id.
+private copyAnswers(sources: AnswerEntity[], optionsById: EntityMap&lt;OptionEntity&gt;) {
+  const options: OptionEntity[] = [];
+  const answers = sources.map(source =&gt; {
+    const optionCopies = source.options.map(id =&gt; createOption(optionsById[id]));
+    options.push(...optionCopies);
+    return createAnswer({ ...source, sharedFrom: source.id, options: optionCopies.map(o =&gt; o.id) });
+  });
+  return { answers, options };
+}
+
+addAnswer(draft: Partial&lt;Answer&gt;, questionId: number): void {
+  this.commit(this.buildAddAnswers(questionId, [createAnswer(draft)], []));
+}
+
+// A shared answer added to a section must appear in every question of that section.
+addSharedAnswer(draft: Partial&lt;Answer&gt;, optionDrafts: Partial&lt;Option&gt;[], sectionId: number): void {
+  const section = this.sections()[sectionId];
+  const options = optionDrafts.map(createOption);
+  const shared = createSharedAnswer({ ...draft, options: options.map(o =&gt; o.id) });
+  const optionsById = { ...this.entities().options, ...Object.fromEntries(options.map(o =&gt; [o.id, o])) };
+
+  this.commit([
+    addEntities(&#x27;options&#x27;, options),
+    addEntity(&#x27;sharedAnswers&#x27;, shared.id, shared),
+    updateEntity(&#x27;sections&#x27;, sectionId, { sharedAnswers: [...section.sharedAnswers, shared.id] }),
+    ...section.questions.flatMap(questionId =&gt; {
+      const copy = this.copyAnswers([shared], optionsById);
+      return this.buildAddAnswers(questionId, copy.answers, copy.options);
+    }),
+  ]);
+}</code></pre>
+                    <figcaption>Illustrative TypeScript: build methods return reducers; actions commit them in one transaction.</figcaption>
+                </figure>
+
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">4. Selectors</h2>
+                <p>Selectors are <code>computed()</code> signals layered from coarse to fine: the state, then the entities, then each table, then the values the screens actually use. Angular memoizes each one and only recalculates it when something it reads has changed. Tables are exposed with <code>Readonly</code> types, so the compiler stops a component from changing store data by accident.</p>
+                <figure class="code-sample">
+                    <pre><code>// Selectors: computed signals layered from coarse to fine.
+@Injectable()
+export class FormBuilderStore {
+  private readonly state = signal&lt;FormBuilderState&gt;(initialState);
+  private readonly entities = computed(() =&gt; this.state().form.entities);
+
+  // UI flags (read-only: they change only through actions)
+  readonly isLoading = computed(() =&gt; this.state().isLoading);
+  readonly saving    = computed(() =&gt; this.state().saving);
+  readonly isDirty   = computed(() =&gt; this.state().isDirty);
+  readonly error     = computed(() =&gt; this.state().error);
+
+  // Entity tables for O(1) lookups by id, typed Readonly so callers can&#x27;t mutate them
+  readonly sections  = computed&lt;Readonly&lt;EntityMap&lt;SectionEntity&gt;&gt;&gt;(() =&gt; this.entities().sections);
+  readonly questions = computed&lt;Readonly&lt;EntityMap&lt;QuestionEntity&gt;&gt;&gt;(() =&gt; this.entities().questions);
+  readonly answers   = computed&lt;Readonly&lt;EntityMap&lt;AnswerEntity&gt;&gt;&gt;(() =&gt; this.entities().answers);
+
+  // Child id -&gt; parent id, rebuilt only when sections change: O(1) ancestor lookups
+  readonly sectionOfQuestion = computed(() =&gt; {
+    const index: Record&lt;number, number&gt; = {};
+    for (const section of Object.values(this.sections())) {
+      for (const questionId of section.questions) index[questionId] = section.id;
+    }
+    return index;
+  });
+
+  // The nested tree is for saving and previewing only, not for rendering the editor
+  readonly formTree = computed(() =&gt; toTree(this.state().form));
+}</code></pre>
+                    <figcaption>Illustrative TypeScript: layered computed() selectors, including a parent index for O(1) ancestor lookups.</figcaption>
+                </figure>
+
+                <h3>Derived data belongs in selectors</h3>
+                <p>Storing totals means every edit has to recalculate and write them back, and rebuilding the tree to do that gives every entity a new identity, which re-renders the whole editor. Computing them with <code>computed()</code> from the tables keeps them correct by construction. The values are written into the payload only when the form is saved.</p>
+                <figure class="code-sample">
+                    <pre><code>// Derived data is computed from the tables, never stored, so it can never go stale.
+readonly sectionScores = computed(() =&gt; {
+  const { questions, answers, options } = this.entities();
+  const answerScore = (id: number) =&gt;
+    Math.max(0, ...answers[id].options.map(optionId =&gt; options[optionId].score));
+  const questionScore = (id: number) =&gt;
+    questions[id].scored ? questions[id].answers.reduce((sum, a) =&gt; sum + answerScore(a), 0) : 0;
+
+  return Object.fromEntries(Object.values(this.sections()).map(section =&gt;
+    [section.id, section.weight * section.questions.reduce((sum, q) =&gt; sum + questionScore(q), 0)]));
+});
+
+readonly maxScore = computed(() =&gt;
+  Object.values(this.sectionScores()).reduce((total, score) =&gt; total + score, 0));
+
+// A flag that can be derived is a selector too, not state to keep in sync by hand.
+readonly hasIdentifier = computed(() =&gt;
+  Object.values(this.answers()).some(answer =&gt; answer.isIdentifier));</code></pre>
+                    <figcaption>Illustrative TypeScript: scores and flags derived from the tables instead of stored.</figcaption>
+                </figure>
+
+                <h3>Pass ids, not objects</h3>
+                <p>Components receive an id and read their own entity from the store. Because reducers copy only the path that changes, an untouched question keeps the same object, its <code>computed</code> doesn't emit, and its <code>OnPush</code> component skips rendering. The nested tree is built only for saving and previewing.</p>
+                <figure class="code-sample">
+                    <pre><code>@Component({
+  selector: &#x27;app-form-question&#x27;,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CdkDropList, CdkDrag, FormAnswerComponent],
+  template: `
+    &lt;h4&gt;{{ question().text }}&lt;/h4&gt;
+    &lt;ol cdkDropList (cdkDropListDropped)=&quot;moveAnswer($event)&quot;&gt;
+      @for (answerId of question().answers; track answerId) {
+        &lt;li cdkDrag&gt;&lt;app-form-answer [answerId]=&quot;answerId&quot; /&gt;&lt;/li&gt;
+      }
+    &lt;/ol&gt;
+  `,
+})
+export class FormQuestionComponent {
+  private readonly store = inject(FormBuilderStore);
+
+  // Receive an id, not an object. When another question changes, this computed
+  // returns the same object, so this component doesn&#x27;t re-render.
+  readonly questionId = input.required&lt;number&gt;();
+  readonly question = computed(() =&gt; this.store.questions()[this.questionId()]);
+
+  moveAnswer(event: CdkDragDrop&lt;number&gt;): void {
+    const answers = [...this.question().answers];        // copy first: never mutate store data
+    moveItemInArray(answers, event.previousIndex, event.currentIndex);
+    this.store.updateQuestion(this.questionId(), { answers });
+  }
+}</code></pre>
+                    <figcaption>Illustrative TypeScript: an OnPush component that reads its entity by id and copies arrays before reordering them.</figcaption>
+                </figure>
+
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">5. Side effects stay in RxJS</h2>
+                <p>Signals are good at holding the current value; RxJS is good at time. Loading, saving and polling stay in RxJS pipelines that write their results into the same state signal. <code>switchMap</code> drops a stale request when the user opens another form, and <code>forkJoin</code> loads the form and its lookup lists in parallel.</p>
+                <p>Three details make these pipelines robust: errors are handled inside <code>switchMap</code>, so one failed load doesn't stop every later load; a load is one request object, so its options can never arrive out of order; and the "unsaved changes" flag is cleared only after the save succeeds, so a failed save can never lose edits.</p>
+                <figure class="code-sample">
+                    <pre><code>// Async work stays in RxJS at the edges. Signals hold the state.
+private readonly load$ = new Subject&lt;{ formId: number; asCopy: boolean }&gt;();
+
+constructor() {
+  this.load$.pipe(
+    tap(() =&gt; this.patch({ isLoading: true, error: null })),
+    switchMap(({ formId, asCopy }) =&gt;
+      forkJoin([this.api.getForm(formId), this.api.getLookups(formId)]).pipe(
+        map(([tree, lookups]) =&gt; ({ tree: asCopy ? toCopy(tree) : tree, lookups })),
+        // Handle errors INSIDE switchMap: the outer stream stays alive for the next load.
+        catchError(error =&gt; {
+          this.patch({ error, isLoading: false });
+          return EMPTY;
+        }),
+      )),
+    takeUntilDestroyed(),
+  ).subscribe(({ tree, lookups }) =&gt; this.patch({
+    form: toNormalized(tree), lookups, isLoading: false, isDirty: false,
+  }));
+}
+
+// One request object, so &quot;open as a copy&quot; can never arrive out of order.
+open(formId: number, asCopy = false): void {
+  this.state.set(initialState);
+  this.load$.next({ formId, asCopy });
+}
+
+save(): void {
+  this.patch({ saving: true, error: null });
+  // toPayload builds a new object, so the selector&#x27;s cached tree is never mutated
+  this.api.save(toPayload(this.formTree(), this.sectionScores())).pipe(
+    // poll the save status, with a maximum number of attempts
+    switchMap(({ id }) =&gt; this.api.pollSaveStatus(id)),
+  ).subscribe({
+    next: () =&gt; this.patch({ saving: false, isDirty: false }),  // clear &quot;unsaved&quot; only after success
+    error: error =&gt; this.patch({ saving: false, error }),       // on failure the edits stay protected
+  });
+}
+
+private patch(changes: Partial&lt;FormBuilderState&gt;): void {
+  this.state.update(state =&gt; ({ ...state, ...changes }));
+}</code></pre>
+                    <figcaption>Illustrative TypeScript: load and save pipelines that keep running after errors and protect unsaved edits.</figcaption>
+                </figure>
+
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">6. Scope, structure and tests</h2>
+                <h3>Scope the store to the editor</h3>
+                <p>The store holds the state of one editing session, so it is provided by the editor component instead of <code>providedIn: 'root'</code>. Every visit starts from a clean state, <code>takeUntilDestroyed()</code> really fires when the editor closes, and nothing needs a manual reset.</p>
+                <figure class="code-sample">
+                    <pre><code>@Component({
+  selector: &#x27;app-form-builder&#x27;,
+  providers: [FormBuilderStore],   // one store per editor, destroyed when the editor closes
+  templateUrl: &#x27;./form-builder.component.html&#x27;,
+})
+export class FormBuilderComponent {
+  readonly store = inject(FormBuilderStore);
+}
+
+// The guard reaches the store through the component that owns it.
+export const unsavedChangesGuard: CanDeactivateFn&lt;FormBuilderComponent&gt; = component =&gt;
+  !component.store.isDirty() || inject(ConfirmDialog).confirmLeave();</code></pre>
+                    <figcaption>Illustrative TypeScript: a component-scoped store and the unsaved-changes guard that reads it.</figcaption>
+                </figure>
+
+                <h3>Small files with one job each</h3>
+                <ul class="list">
+                    <li><code>form-builder.state.ts</code>: state shape and initial state.</li>
+                    <li><code>form.schema.ts</code>: normalize and denormalize.</li>
+                    <li><code>entity.factory.ts</code>: creating entities with defaults and temporary ids.</li>
+                    <li><code>entity.reducers.ts</code>: pure reducer factories.</li>
+                    <li><code>form-builder.store.ts</code>: the signal, selectors, build methods and actions.</li>
+                    <li><code>form-builder.effects.ts</code>: load, save and polling pipelines.</li>
+                </ul>
+                <h3>Test the pure parts first</h3>
+                <p>Pure reducers are the easiest code in the editor to test: no TestBed and no mocks. Freezing the input state turns any accidental mutation into a failing test. Store-level tests then cover the async paths, such as a failed load followed by a successful one, or a failed save that must keep the form marked as unsaved.</p>
+                <figure class="code-sample">
+                    <pre><code>// entity.reducers.spec.ts
+describe(&#x27;updateEntity&#x27;, () =&gt; {
+  it(&#x27;copies only the changed path and never mutates its input&#x27;, () =&gt; {
+    // deepFreeze makes any accidental mutation throw inside the test
+    const before = deepFreeze(stateWith({ questions: { 1: questionA, 2: questionB } }));
+
+    const after = updateEntity(&#x27;questions&#x27;, 1, { text: &#x27;Updated&#x27; })(before);
+
+    expect(after.form.entities.questions[1].text).toBe(&#x27;Updated&#x27;);
+    expect(after.form.entities.questions[2]).toBe(before.form.entities.questions[2]);  // same reference
+    expect(after.form.entities.sections).toBe(before.form.entities.sections);         // untouched table
+    expect(after.isDirty).toBeTrue();
+  });
+});</code></pre>
+                    <figcaption>Illustrative TypeScript (Jasmine): a reducer test that checks structural sharing and immutability.</figcaption>
+                </figure>
+
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">Trade-offs</h2>
+                <div class="compare">
+                    <div class="compare__col compare__col--keep">
+                        <p class="compare__title">What you keep from Redux</p>
+                        <ul class="list">
+                            <li>One source of truth for the whole editor.</li>
+                            <li>Changes only through pure, testable functions.</li>
+                            <li>Multi-step edits applied atomically.</li>
+                            <li>Derived values that can never go stale.</li>
+                            <li>Fine-grained, memoized reads for <code>OnPush</code> views.</li>
+                            <li>No action-type strings, no extra store library.</li>
+                        </ul>
+                    </div>
+                    <div class="compare__col">
+                        <p class="compare__title">What you give up or must watch</p>
+                        <ul class="list">
+                            <li>No Redux DevTools or time travel out of the box.</li>
+                            <li>Purity is a convention, not enforced by the framework: freeze state in tests to catch mutations.</li>
+                            <li>Derived selectors recompute over whole tables; fine for a form, but very large documents may need per-entity memoization.</li>
+                            <li>Dialogs rendered outside the component tree need the editor's injector to reach a component-scoped store.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="case-section reveal">
+                <h2 class="sub-title">Takeaways</h2>
+                <ul class="list">
+                    <li>Signals are enough to implement the Redux pattern for a feature-sized store.</li>
+                    <li>Normalize nested documents before you store them; it makes every update cheap and shallow.</li>
+                    <li>Create every new entity through one factory, before composing, so reducers stay pure.</li>
+                    <li>Write reducer factories, not one reducer per action.</li>
+                    <li>Separate build methods that return reducers from actions that commit them.</li>
+                    <li>Derive totals and flags with <code>computed()</code>; store only what the user edits.</li>
+                    <li>Pass ids to components so untouched entities keep their identity and skip rendering.</li>
+                    <li>Handle errors inside <code>switchMap</code>, and clear "unsaved" only after the save succeeds.</li>
+                </ul>
+            </section>
+            <p class="case-note reveal">This article describes an implementation pattern. The form-builder domain, names and code are illustrative examples written for this page; no proprietary code is shown.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

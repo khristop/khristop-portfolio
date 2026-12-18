@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120" role="img" aria-label="State store icon">
+  <rect x="10" y="20" width="120" height="80" rx="12" fill="#3d405b"/>
+  <circle cx="40" cy="60" r="14" fill="#e07a5f"/>
+  <line x1="54" y1="60" x2="74" y2="42" stroke="#f4f1de" stroke-width="4" stroke-linecap="round"/>
+  <line x1="54" y1="60" x2="74" y2="60" stroke="#f4f1de" stroke-width="4" stroke-linecap="round"/>
+  <line x1="54" y1="60" x2="74" y2="78" stroke="#f4f1de" stroke-width="4" stroke-linecap="round"/>
+  <rect x="78" y="34" width="36" height="16" rx="8" fill="#81b29a"/>
+  <rect x="78" y="52" width="36" height="16" rx="8" fill="#f2cc8f"/>
+  <rect x="78" y="70" width="36" height="16" rx="8" fill="#81b29a"/>
+</svg>

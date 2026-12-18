@@ -482,3 +482,52 @@ figure.labeled-image {
     border-top: 1px solid $gray-200;
     padding-top: 1.5rem;
 }
+
+// Technical articles: sub-headings, inline code and side-by-side comparisons
+.case-section {
+    > h3 {
+        font-family: $primary-font-family;
+        font-size: 1.25rem;
+        line-height: 1.4;
+        color: $dark-blue-colour;
+        margin-top: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    > figure + p,
+    > .compare + p { margin-top: 1.5rem; }
+
+    p code,
+    li code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        background-color: $gray-50;
+        border-radius: 4px;
+        padding: 0.1em 0.35em;
+        color: $dark-blue-colour;
+    }
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+
+    @include responsive(phone) { grid-template-columns: 1fr; }
+
+    &__col {
+        border: 1.5px solid $gray-200;
+        border-radius: $radius-md;
+        padding: 1.25rem 1.5rem;
+
+        &--keep { border-color: $acapulco-colour; }
+    }
+
+    &__title {
+        font-family: $primary-font-family;
+        font-size: 1rem;
+        color: $dark-blue-colour;
+        margin-bottom: 0.5rem;
+    }
+}
