@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8FKJXDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How Kevin Garcia led a 2-year, zero-downtime migration of an enterprise SaaS platform from AngularJS to Angular 19.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin Garcia - AngularJS to Angular 19 Migration">
+    <meta property="og:description" content="How Kevin Garcia led a 2-year, zero-downtime migration of an enterprise SaaS platform from AngularJS to Angular 19.">
+    <title>Kevin Garcia - AngularJS to Angular 19 Migration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Asap:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/project.css">
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="page-project">
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="/" aria-label="Kevin Garcia home">
+                    <img src="/img/logo.svg" alt="Kevin Garcia" class="site-nav__logo" height="44">
+                </a>
+                <ul class="site-nav__links" role="list">
+                    <li><a class="site-nav__link" href="/">Home</a></li>
+                    <li><a class="site-nav__link" href="/about.html">About</a></li>
+                    <li><a class="site-nav__link active" href="/projects.html">Work</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="/#contact">Contact</a></li>
+                </ul>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" role="dialog">
+        <a class="mobile-nav__link" href="/">Home</a>
+        <a class="mobile-nav__link" href="/about.html">About</a>
+        <a class="mobile-nav__link" href="/projects.html">Work</a>
+        <a class="mobile-nav__link mobile-nav__link--accent" href="/#contact">Contact</a>
+    </div>
+
+    <main class="page-body">
+        <div class="container">
+            <section id="project" class="content">
+            <a href="/projects.html" class="back-btn">← Back to Work</a>
+            <header class="case-header reveal">
+                <span class="caption">Development · Certainty Software</span>
+                <h1 class="case-header__title">AngularJS → Angular 19 Migration</h1>
+                <p class="case-header__lead">I led the incremental migration of an enterprise SaaS platform from AngularJS to Angular 19. It took 2 years and was done with zero downtime, while the platform kept serving 40+ SaaS clients.</p>
+                <dl class="case-meta">
+                    <div>
+                        <dt>Role</dt>
+                        <dd>Front-End Developer, migration lead</dd>
+                    </div>
+                    <div>
+                        <dt>Company</dt>
+                        <dd>Certainty Software</dd>
+                    </div>
+                    <div>
+                        <dt>Duration</dt>
+                        <dd>2 years, incremental</dd>
+                    </div>
+                    <div>
+                        <dt>Stack</dt>
+                        <dd>Angular 19, AngularJS, ngUpgrade, TypeScript, RxJS, Signals</dd>
+                    </div>
+                </dl>
+            </header>
+            <ul class="case-stats reveal">
+                <li><span class="case-stats__value">0</span><span class="case-stats__label">downtime during the migration</span></li>
+                <li><span class="case-stats__value">6</span><span class="case-stats__label">modules migrated</span></li>
+                <li><span class="case-stats__value">25</span><span class="case-stats__label">pages migrated</span></li>
+                <li><span class="case-stats__value">40+</span><span class="case-stats__label">SaaS clients served throughout</span></li>
+            </ul>
+            <section class="case-section reveal">
+                <h2 class="sub-title">The challenge</h2>
+                <p>The platform ran on AngularJS, which reached end of life in December 2021 and no longer gets security updates. The legacy stack slowed page loads and blocked new feature work.</p>
+                <p>A full rewrite would have frozen delivery for every client. The migration had to happen while the product kept shipping.</p>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">The approach: six stages in one hybrid app</h2>
+                <p>I used Angular's ngUpgrade to run both frameworks in one application, then moved the platform across in six stages. Each stage removed something the next stage depended on: services first, because both frameworks call them, and views only after the code they rely on had moved.</p>
+                <ol class="stepper" aria-label="Migration stages">
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Bootstrap</h3>
+                        <p class="stepper__desc">Started the app in hybrid mode with ngUpgrade, so AngularJS and Angular run side by side in the same page.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Services</h3>
+                        <p class="stepper__desc">Moved shared services into Angular's dependency injection and exposed them back to AngularJS, so both sides use one source of truth.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Component wrappers</h3>
+                        <p class="stepper__desc">Wrapped components across the bridge so new Angular code and legacy AngularJS views can render inside each other.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Directives</h3>
+                        <p class="stepper__desc">Migrated the AngularJS directives that legacy pages depended on to Angular.</p>
+                    </li>
+                    <li class="stepper__item">
+                        <h3 class="stepper__title">Fully migrated components</h3>
+                        <p class="stepper__desc">Rewrote pages as native Angular components in TypeScript and RxJS, module by module, until all 6 modules and 25 pages were done.</p>
+                    </li>
+                    <li class="stepper__item stepper__item--final">
+                        <h3 class="stepper__title">Remove the harness</h3>
+                        <p class="stepper__desc">Removed ngUpgrade and AngularJS, leaving a pure Angular 19 application.</p>
+                    </li>
+                </ol>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">How the hybrid app fits together</h2>
+                <p class="diagram__hint" aria-hidden="true">Scroll sideways to see the full diagram →</p>
+                <figure class="diagram">
+                    <svg viewBox="0 0 960 400" role="img" aria-labelledby="arch-title arch-desc" font-family="Asap, sans-serif">
+                        <title id="arch-title">Hybrid application architecture</title>
+                        <desc id="arch-desc">AngularJS and Angular 19 run in one browser app. The ngUpgrade bridge sits between them, upgrading AngularJS pieces for Angular and downgrading Angular pieces for AngularJS. Both sides share services through one dependency-injection tree.</desc>
+                        <defs>
+                            <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" fill="#e07a5f"/>
+                            </marker>
+                        </defs>
+                        <text x="480" y="32" text-anchor="middle" font-family="Aldrich, sans-serif" font-size="15" letter-spacing="2" fill="#6b6b6b">ONE BROWSER APP · HYBRID MODE</text>
+
+                        <rect x="20" y="56" width="280" height="224" rx="14" fill="#f7f7f7" stroke="#b0b0b0" stroke-width="2" stroke-dasharray="8 6"/>
+                        <text x="160" y="94" text-anchor="middle" font-size="21" font-weight="700" fill="#3d405b">AngularJS (legacy)</text>
+                        <rect x="44" y="116" width="232" height="38" rx="19" fill="#e0e0e0"/>
+                        <text x="160" y="141" text-anchor="middle" font-size="16" fill="#454545">Legacy views</text>
+                        <rect x="44" y="164" width="232" height="38" rx="19" fill="#e0e0e0"/>
+                        <text x="160" y="189" text-anchor="middle" font-size="16" fill="#454545">Directives</text>
+                        <rect x="44" y="212" width="232" height="38" rx="19" fill="#e0e0e0"/>
+                        <text x="160" y="237" text-anchor="middle" font-size="16" fill="#454545">Legacy components</text>
+
+                        <rect x="340" y="56" width="280" height="224" rx="14" fill="#f4f1de" stroke="#f2cc8f" stroke-width="2"/>
+                        <text x="480" y="94" text-anchor="middle" font-size="21" font-weight="700" fill="#3d405b">ngUpgrade bridge</text>
+                        <rect x="364" y="116" width="232" height="38" rx="19" fill="#ffffff"/>
+                        <text x="480" y="141" text-anchor="middle" font-size="16" fill="#454545">Hybrid bootstrap</text>
+                        <rect x="364" y="164" width="232" height="38" rx="19" fill="#ffffff"/>
+                        <text x="480" y="189" text-anchor="middle" font-size="16" fill="#454545">Upgrade: AngularJS → Angular</text>
+                        <rect x="364" y="212" width="232" height="38" rx="19" fill="#ffffff"/>
+                        <text x="480" y="237" text-anchor="middle" font-size="16" fill="#454545">Downgrade: Angular → AngularJS</text>
+
+                        <rect x="660" y="56" width="280" height="224" rx="14" fill="#3d405b"/>
+                        <text x="800" y="94" text-anchor="middle" font-size="21" font-weight="700" fill="#f4f1de">Angular 19</text>
+                        <rect x="684" y="116" width="232" height="38" rx="19" fill="#585d84"/>
+                        <text x="800" y="141" text-anchor="middle" font-size="16" fill="#ffffff">Migrated components</text>
+                        <rect x="684" y="164" width="232" height="38" rx="19" fill="#585d84"/>
+                        <text x="800" y="189" text-anchor="middle" font-size="16" fill="#ffffff">Services (TypeScript, RxJS)</text>
+                        <rect x="684" y="212" width="232" height="38" rx="19" fill="#585d84"/>
+                        <text x="800" y="237" text-anchor="middle" font-size="16" fill="#ffffff">New features (Signals)</text>
+
+                        <line x1="302" y1="168" x2="338" y2="168" stroke="#e07a5f" stroke-width="3" marker-start="url(#arrow-end)" marker-end="url(#arrow-end)"/>
+                        <line x1="622" y1="168" x2="658" y2="168" stroke="#e07a5f" stroke-width="3" marker-start="url(#arrow-end)" marker-end="url(#arrow-end)"/>
+
+                        <line x1="160" y1="280" x2="160" y2="312" stroke="#619f81" stroke-width="3"/>
+                        <line x1="480" y1="280" x2="480" y2="312" stroke="#619f81" stroke-width="3"/>
+                        <line x1="800" y1="280" x2="800" y2="312" stroke="#619f81" stroke-width="3"/>
+                        <rect x="20" y="312" width="920" height="64" rx="14" fill="#81b29a"/>
+                        <text x="480" y="351" text-anchor="middle" font-size="19" font-weight="700" fill="#3d405b">Shared services · one dependency-injection tree</text>
+                    </svg>
+                    <figcaption>Simplified view of the hybrid stage. Both frameworks run in one app, ngUpgrade translates between them, and shared services live in a single dependency-injection tree.</figcaption>
+                </figure>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">Results</h2>
+                <ul class="list">
+                    <li>Migrated 6 modules and 25 pages to Angular 19 with zero downtime.</li>
+                    <li>Reduced page load times and unblocked new feature development on a modern stack.</li>
+                    <li>Built the next product features on the new stack: Checklist Builder, Schedules and integrated AI features, using Signals and a custom Signals-based state manager.</li>
+                </ul>
+            </section>
+            <section class="case-section reveal">
+                <h2 class="sub-title">Alongside the migration</h2>
+                <ul class="list">
+                    <li>Implemented Content Security Policy (CSP) headers and XSS prevention, helping the platform pass a security audit covering 40+ SaaS clients.</li>
+                    <li>Moved manual Jenkins releases for the administrators' platform to automated Bitbucket CI/CD pipelines, cutting release time by ~70% (from ~20 to 5–6 minutes).</li>
+                </ul>
+            </section>
+            <p class="case-note reveal">Diagrams are simplified recreations. No proprietary code or screens are shown.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <nav class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="icon icon-linkedin" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/khristop" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="icon icon-github" aria-hidden="true"></i>
+                    </a>
+                    <a href="mailto:kevinchristogm@gmail.com" class="footer-link" aria-label="Email">
+                        <i class="icon icon-gmail" aria-hidden="true"></i>
+                    </a>
+                </nav>
+                <p class="site-footer__copy">© 2026 Kevin Garcia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

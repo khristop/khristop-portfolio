@@ -263,3 +263,222 @@ figure.labeled-image {
 .logo-showcase {
     height: 200px;
 }
+// ─── Development case studies ─────────────────────────────────
+.case-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &__title {
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        color: $dark-blue-colour;
+    }
+
+    &__lead {
+        max-width: 760px;
+    }
+}
+
+.case-meta {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 1rem 3rem;
+    margin-top: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid $gray-200;
+    border-bottom: 1px solid $gray-200;
+
+    dt {
+        font-family: $primary-font-family;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $sage-dark;
+        margin-bottom: 0.25rem;
+    }
+
+    dd {
+        font-family: $secondary-font-family;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: $dark-blue-colour;
+        max-width: 22rem;
+    }
+
+    @include responsive(tablet) {
+        grid-template-columns: repeat(2, auto);
+    }
+
+    @include responsive(phone) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.case-stats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+
+    li {
+        background-color: $gray-50;
+        border-radius: $radius-md;
+        padding: 1.5rem;
+    }
+
+    &__value {
+        display: block;
+        font-family: $secondary-font-family;
+        font-size: 2.5rem;
+        font-weight: bold;
+        line-height: 1.1;
+        color: $terracota-colour;
+    }
+
+    &__label {
+        display: block;
+        margin-top: 0.5rem;
+        font-family: $secondary-font-family;
+        font-size: 1rem;
+        line-height: 1.4;
+        color: $tundora-colour;
+    }
+}
+
+.case-section {
+    max-width: 960px;
+
+    > .sub-title { margin-bottom: 1rem; }
+
+    > p + p { margin-top: 1rem; }
+
+    .list li {
+        font-family: $secondary-font-family;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: $tundora-colour;
+    }
+}
+
+// Numbered stages (migration path, test pipeline)
+.stepper {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+
+    @include responsive(tablet) { grid-template-columns: repeat(2, 1fr); }
+    @include responsive(phone)  { grid-template-columns: 1fr; }
+
+    &__item {
+        counter-increment: step;
+        position: relative;
+        padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+        border: 1.5px solid $gray-200;
+        border-radius: $radius-md;
+        background-color: $white;
+
+        &::before {
+            content: counter(step);
+            position: absolute;
+            left: 1.25rem;
+            top: 1.25rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: $radius-full;
+            background-color: $dark-blue-colour;
+            color: $off-white;
+            font-family: $primary-font-family;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &--final {
+            border-color: $acapulco-colour;
+            &::before { background-color: $sage-dark; }
+        }
+    }
+
+    &__title {
+        font-family: $primary-font-family;
+        font-size: 1rem;
+        line-height: 1.4;
+        color: $dark-blue-colour;
+        margin-bottom: 0.375rem;
+    }
+
+    &__desc {
+        font-family: $secondary-font-family;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+}
+
+.diagram {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+
+    svg {
+        display: block;
+        width: 100%;
+        min-width: 720px;
+        height: auto;
+    }
+
+    figcaption {
+        margin-top: 0.75rem;
+        font-family: $secondary-font-family;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: $secondary-black;
+    }
+
+    &__hint {
+        display: none;
+        font-family: $primary-font-family;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $sage-dark;
+        margin-bottom: 0.5rem;
+
+        @include responsive(phone) { display: block; }
+    }
+}
+
+.code-sample {
+    margin-top: 1.5rem;
+
+    pre {
+        background-color: $dark-blue-colour;
+        color: $merino-colour;
+        border-radius: $radius-md;
+        padding: 1.5rem;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        tab-size: 2;
+    }
+
+    figcaption {
+        margin-top: 0.75rem;
+        font-family: $secondary-font-family;
+        font-size: 1rem;
+        color: $secondary-black;
+    }
+}
+
+.case-note {
+    font-family: $secondary-font-family;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: $secondary-black;
+    border-top: 1px solid $gray-200;
+    padding-top: 1.5rem;
+}
