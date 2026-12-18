@@ -82,6 +82,7 @@ p {
 
 .custom-link {
     font-size: 1.5rem;
+    overflow-wrap: anywhere;   // long URLs wrap instead of widening the page on small phones
 }
 
 .responsive-image {

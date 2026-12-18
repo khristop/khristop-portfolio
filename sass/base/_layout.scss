@@ -384,7 +384,9 @@ p, .body-1 {
 }
 
 .form-input {
+    box-sizing: border-box;   // width: 100% includes padding and border, so fields never overflow
     width: 100%;
+    max-width: 100%;
     padding: 0.875rem 1.25rem;
     border: 2px solid $gray-200;
     border-radius: $radius-md;

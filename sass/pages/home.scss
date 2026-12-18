@@ -294,14 +294,14 @@ body.page-home {
 .snap-contact {
     .container {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   // columns may shrink below their content's width
         gap: 5rem;
         align-items: start;
     }
 
     @include responsive(tablet) {
         .container {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 3rem;
         }
     }
@@ -324,6 +324,7 @@ body.page-home {
 .contact-alt-link {
     display: flex;
     align-items: center;
+    overflow-wrap: anywhere;   // long addresses wrap on very narrow screens
     gap: 0.875rem;
     text-decoration: none;
     color: $dark-blue-colour;
