@@ -183,19 +183,33 @@
     <script>
         const filters = document.querySelectorAll('.filter');
         const projects = document.querySelectorAll('.project');
+        const knownFilters = new Set([...filters].map(f => f.dataset.filter));
 
-        filters.forEach(btn => {
-            btn.addEventListener('click', function () {
-                filters.forEach(f => f.classList.remove('active'));
-                this.classList.add('active');
+        // Show one type of project. The choice lives in the URL (?type=design),
+        // so links from other pages and shared URLs open already filtered.
+        function applyFilter(selected, { updateUrl = true } = {}) {
+            if (!knownFilters.has(selected)) selected = 'all';
 
-                const selected = this.dataset.filter;
-                projects.forEach(project => {
-                    const match = selected === 'all' || project.dataset.type === selected;
-                    project.classList.toggle('hide', !match);
-                });
+            filters.forEach(f => {
+                const active = f.dataset.filter === selected;
+                f.classList.toggle('active', active);
+                f.setAttribute('aria-pressed', String(active));
             });
-        });
+            projects.forEach(project => {
+                const match = selected === 'all' || project.dataset.type === selected;
+                project.classList.toggle('hide', !match);
+            });
+
+            if (updateUrl) {
+                const url = new URL(location.href);
+                if (selected === 'all') url.searchParams.delete('type');
+                else url.searchParams.set('type', selected);
+                history.replaceState(null, '', url);
+            }
+        }
+
+        filters.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        applyFilter(new URLSearchParams(location.search).get('type') || 'all', { updateUrl: false });
     </script>
 </body>
 </html>
