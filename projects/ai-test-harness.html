@@ -122,7 +122,7 @@
                 <p>The MCP server connects the TestRail API to Claude with a limited scope: it can collect test cases and publish test results, and nothing else. The agent can't edit or delete QA's specifications, and a small tool list keeps the model's choices predictable.</p>
                 <p>The sample below is a simplified, illustrative version of that idea, not the production code.</p>
                 <figure class="code-sample">
-                    <pre><code>import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
+                    <pre><code class="language-ts">import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
 import { StdioServerTransport } from &quot;@modelcontextprotocol/sdk/server/stdio.js&quot;;
 import { z } from &quot;zod&quot;;
 

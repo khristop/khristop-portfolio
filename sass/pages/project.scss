@@ -464,6 +464,12 @@ figure.labeled-image {
         font-size: 0.875rem;
         line-height: 1.6;
         tab-size: 2;
+
+        // Shiki (build step) sets the VS Code Dark Modern background and token colours inline
+        &.shiki:focus-visible {
+            outline: 3px solid $manhatan-colour;
+            outline-offset: 2px;
+        }
     }
 
     figcaption {

@@ -147,7 +147,7 @@
                 <p>The whole editor lives in one immutable object. The document is stored in <strong>normalized</strong> form: one lookup table per entity type, keyed by id, with parents holding arrays of child ids. Next to it sit the UI flags the screens need: loading, saving, error and a dirty flag for the "unsaved changes" warning.</p>
                 <p>The state holds only what the user edits. Totals such as scores, and flags that can be worked out from the data, are not stored; they are selectors (see section 4).</p>
                 <figure class="code-sample">
-                    <pre><code>// form-builder.state.ts
+                    <pre><code class="language-ts">// form-builder.state.ts
 export type EntityMap&lt;T&gt; = Record&lt;number, T&gt;;
 
 // A normalized entity keeps its children as id arrays instead of nested objects.
@@ -194,7 +194,7 @@ export const initialState: FormBuilderState = {
                 <h3>Why normalize?</h3>
                 <p>Normalizing turns a deep tree into flat tables. Any item can be found by id in constant time, nothing is duplicated, and an update only copies the one table it touches instead of every ancestor. <a href="https://github.com/paularmstrong/normalizr" target="_blank" rel="noopener noreferrer">normalizr</a> does the conversion in both directions from a small schema, so the API can keep sending and receiving the nested shape.</p>
                 <figure class="code-sample">
-                    <pre><code>// form.schema.ts
+                    <pre><code class="language-ts">// form.schema.ts
 import { denormalize, normalize, schema } from &#x27;normalizr&#x27;;
 
 const option   = new schema.Entity(&#x27;options&#x27;);
@@ -220,7 +220,7 @@ export const toTree = (n: FormBuilderState[&#x27;form&#x27;]): Form =&gt;
                 <p>Every new item goes through one small <strong>entity factory</strong> before it reaches a reducer. The factory fills in defaults, so a draft only needs what the user typed, and it gives each item a temporary negative id. New items don't have a server id yet; negative ids can never clash with real ones, and the save payload tells the server which records are new.</p>
                 <p>Keeping creation in one place also keeps the rules in one place: child arrays always exist, so reducers can spread them safely; defaults are cloned, so two entities never share the same array; and copying an existing item always produces a new id.</p>
                 <figure class="code-sample">
-                    <pre><code>// entity.factory.ts
+                    <pre><code class="language-ts">// entity.factory.ts
 type Creatable = Exclude&lt;keyof FormEntities, &#x27;forms&#x27;&gt;;
 type EntityOf&lt;C extends keyof FormEntities&gt; = FormEntities[C][number];
 
@@ -268,7 +268,7 @@ export const createSection = (draft?: Partial&lt;Section&gt;) =&gt;
                 <p>A reducer here is any function with the signature <code>(state) =&gt; state</code>. It never mutates its input; it returns a new object that shares every unchanged branch with the old one.</p>
                 <p>Instead of writing a reducer per action, four generic <strong>reducer factories</strong> cover every entity type: add one, add many, update and remove. Each takes a collection name and returns a ready-to-run reducer. They also set <code>isDirty</code>, so no action can forget to.</p>
                 <figure class="code-sample">
-                    <pre><code>// entity.reducers.ts
+                    <pre><code class="language-ts">// entity.reducers.ts
 export type Reducer = (state: FormBuilderState) =&gt; FormBuilderState;
 type Collection = keyof FormEntities;
 
@@ -312,7 +312,7 @@ export const removeEntity = (collection: Collection, id: number): Reducer =&gt;
                 <h2 class="sub-title">3. Composition</h2>
                 <p>Most user actions touch several tables. Adding a question creates the question, copies in the section's shared answers with their options, and links the question to its section. Composition chains those reducers into one function, so the signal is updated exactly once with the final result.</p>
                 <figure class="code-sample">
-                    <pre><code>// form-builder.store.ts
+                    <pre><code class="language-ts">// form-builder.store.ts
 const compose = (...reducers: Reducer[]): Reducer =&gt;
   state =&gt; reducers.reduce((next, reducer) =&gt; reducer(next), state);
 
@@ -358,7 +358,7 @@ export class FormBuilderStore {
                 <h3>Build methods and actions</h3>
                 <p>Bigger actions reuse smaller ones by collecting their reducers. Instead of a boolean flag that decides whether a method commits, the store has two kinds of methods: <strong>build methods</strong> that create entities and return reducers, and <strong>actions</strong> that commit them. Adding a shared answer to a section builds the changes for every question and commits them as one update.</p>
                 <figure class="code-sample">
-                    <pre><code>// &quot;Build&quot; methods create entities and return reducers. Actions commit them.
+                    <pre><code class="language-ts">// &quot;Build&quot; methods create entities and return reducers. Actions commit them.
 // No boolean flag decides whether a method commits or not.
 private buildAddAnswers(questionId: number, answers: AnswerEntity[], options: OptionEntity[]): Reducer[] {
   const question = this.questions()[questionId];
@@ -410,7 +410,7 @@ addSharedAnswer(draft: Partial&lt;Answer&gt;, optionDrafts: Partial&lt;Option&gt
                 <h2 class="sub-title">4. Selectors</h2>
                 <p>Selectors are <code>computed()</code> signals layered from coarse to fine: the state, then the entities, then each table, then the values the screens actually use. Angular memoizes each one and only recalculates it when something it reads has changed. Tables are exposed with <code>Readonly</code> types, so the compiler stops a component from changing store data by accident.</p>
                 <figure class="code-sample">
-                    <pre><code>// Selectors: computed signals layered from coarse to fine.
+                    <pre><code class="language-ts">// Selectors: computed signals layered from coarse to fine.
 @Injectable()
 export class FormBuilderStore {
   private readonly state = signal&lt;FormBuilderState&gt;(initialState);
@@ -445,7 +445,7 @@ export class FormBuilderStore {
                 <h3>Derived data belongs in selectors</h3>
                 <p>Storing totals means every edit has to recalculate and write them back, and rebuilding the tree to do that gives every entity a new identity, which re-renders the whole editor. Computing them with <code>computed()</code> from the tables keeps them correct by construction. The values are written into the payload only when the form is saved.</p>
                 <figure class="code-sample">
-                    <pre><code>// Derived data is computed from the tables, never stored, so it can never go stale.
+                    <pre><code class="language-ts">// Derived data is computed from the tables, never stored, so it can never go stale.
 readonly sectionScores = computed(() =&gt; {
   const { questions, answers, options } = this.entities();
   const answerScore = (id: number) =&gt;
@@ -469,7 +469,7 @@ readonly hasIdentifier = computed(() =&gt;
                 <h3>Pass ids, not objects</h3>
                 <p>Components receive an id and read their own entity from the store. Because reducers copy only the path that changes, an untouched question keeps the same object, its <code>computed</code> doesn't emit, and its <code>OnPush</code> component skips rendering. The nested tree is built only for saving and previewing.</p>
                 <figure class="code-sample">
-                    <pre><code>@Component({
+                    <pre><code class="language-ts">@Component({
   selector: &#x27;app-form-question&#x27;,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CdkDropList, CdkDrag, FormAnswerComponent],
@@ -506,7 +506,7 @@ export class FormQuestionComponent {
                 <p>Signals are good at holding the current value; RxJS is good at time. Loading, saving and polling stay in RxJS pipelines that write their results into the same state signal. <code>switchMap</code> drops a stale request when the user opens another form, and <code>forkJoin</code> loads the form and its lookup lists in parallel.</p>
                 <p>Three details make these pipelines robust: errors are handled inside <code>switchMap</code>, so one failed load doesn't stop every later load; a load is one request object, so its options can never arrive out of order; and the "unsaved changes" flag is cleared only after the save succeeds, so a failed save can never lose edits.</p>
                 <figure class="code-sample">
-                    <pre><code>// Async work stays in RxJS at the edges. Signals hold the state.
+                    <pre><code class="language-ts">// Async work stays in RxJS at the edges. Signals hold the state.
 private readonly load$ = new Subject&lt;{ formId: number; asCopy: boolean }&gt;();
 
 constructor() {
@@ -558,7 +558,7 @@ private patch(changes: Partial&lt;FormBuilderState&gt;): void {
                 <h3>Scope the store to the editor</h3>
                 <p>The store holds the state of one editing session, so it is provided by the editor component instead of <code>providedIn: 'root'</code>. Every visit starts from a clean state, <code>takeUntilDestroyed()</code> really fires when the editor closes, and nothing needs a manual reset.</p>
                 <figure class="code-sample">
-                    <pre><code>@Component({
+                    <pre><code class="language-ts">@Component({
   selector: &#x27;app-form-builder&#x27;,
   providers: [FormBuilderStore],   // one store per editor, destroyed when the editor closes
   templateUrl: &#x27;./form-builder.component.html&#x27;,
@@ -585,7 +585,7 @@ export const unsavedChangesGuard: CanDeactivateFn&lt;FormBuilderComponent&gt; = 
                 <h3>Test the pure parts first</h3>
                 <p>Pure reducers are the easiest code in the editor to test: no TestBed and no mocks. Freezing the input state turns any accidental mutation into a failing test. Store-level tests then cover the async paths, such as a failed load followed by a successful one, or a failed save that must keep the form marked as unsaved.</p>
                 <figure class="code-sample">
-                    <pre><code>// entity.reducers.spec.ts
+                    <pre><code class="language-ts">// entity.reducers.spec.ts
 describe(&#x27;updateEntity&#x27;, () =&gt; {
   it(&#x27;copies only the changed path and never mutates its input&#x27;, () =&gt; {
     // deepFreeze makes any accidental mutation throw inside the test
