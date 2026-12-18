@@ -2,10 +2,14 @@ name: CI
 # .github/workflows/pages.yml
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
+
+# One deployment at a time; a newer push waits instead of cancelling a running deploy.
+concurrency: { group: pages, cancel-in-progress: false }
+
 jobs:
-  deploy:
+  # Build the site into _site/ (compiled CSS + Shiki-highlighted code) and upload it.
+  build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,4 +18,15 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
-      - uses: actions/deploy-pages@v4
+
+  # Deploy in a separate job, as in GitHub's Pages template: the uploaded artifact
+  # is fully registered by the time this job starts.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
